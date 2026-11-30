@@ -1,7 +1,7 @@
 {
-  "name": "Lyrics Hub",
-  "short_name": "Lyrics Hub",
-  "description": "Gestão de horários e planos da Lyrics, hub de ensino musical.",
+  "name": "Lyrics",
+  "short_name": "Lyrics",
+  "description": "Gestão de horários e planos da Lyrics, ensino musical.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",

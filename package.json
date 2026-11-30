@@ -5,6 +5,8 @@
   "dependencies": {
     "@expo-google-fonts/cormorant-garamond": "^0.4.1",
     "@expo-google-fonts/jost": "^0.4.2",
+    "@expo-google-fonts/space-grotesk": "^0.4.1",
+    "@expo-google-fonts/unbounded": "^0.4.1",
     "@expo/metro-runtime": "~58.0.17",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.119.2",
@@ -14,6 +16,7 @@
     "expo-font": "~58.0.12",
     "expo-linking": "~58.0.17",
     "expo-notifications": "~58.1.9",
+    "expo-print": "~58.0.9",
     "expo-router": "~58.0.32",
     "expo-splash-screen": "~58.0.14",
     "expo-status-bar": "~58.0.5",
@@ -35,8 +38,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "build:web": "expo export --platform web",
-    "build:demo": "EXPO_PUBLIC_SUPABASE_URL= EXPO_PUBLIC_SUPABASE_ANON_KEY= EXPO_PUBLIC_WHATSAPP= expo export --platform web --output-dir dist-demo"
+    "build:web": "expo export --platform web"
   },
-  "private": true
+  "private": true,
+  "description": "Sistema de gestão para coworking de salas de música: agenda por horário, planos de 4 semanas, cupons, financeiro e captação de alunos. Expo/React Native + Supabase.",
+  "license": "MIT"
 }

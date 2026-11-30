@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useAuth } from '../../src/lib/auth';
@@ -9,6 +10,7 @@ import { Button, Field } from '../../src/ui';
 
 // Cadastro de um novo aluno (professor, ou administrador que também dá aula).
 export default function NovoAluno() {
+  const insets = useSafeAreaInsets();
   const { user } = useAuth();
   const router = useRouter();
   const [name, setName] = useState('');
@@ -27,11 +29,11 @@ export default function NovoAluno() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.white }} keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ padding: 24, paddingTop: 32 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ padding: 24, paddingTop: insets.top + 32 }}>
       <Text style={label}>Novo cadastro</Text>
-      <Text style={{ fontFamily: f.title, fontSize: 38, color: c.ink, marginBottom: 32 }}>
-        Novo <Text style={{ fontFamily: f.titleItalic, color: c.violet }}>aluno.</Text>
+      <Text style={{ fontFamily: f.title, fontSize: 24, color: c.text, marginBottom: 32 }}>
+        Novo <Text style={{ color: c.amber }}>aluno.</Text>
       </Text>
       <Field name="Nome do aluno" value={name} onChangeText={setName} autoCapitalize="words" />
       <Field name="Telefone (opcional)" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />

@@ -25,18 +25,17 @@ export default function Login() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={{ flex: 1, backgroundColor: c.white, paddingTop: insets.top + 48 }}>
+      style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top + 48, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
       <View style={{ paddingHorizontal: 24 }}>
-        <LogoL size={48} />
-        <Text style={[label, { marginTop: 32 }]}>Lyrics Hub</Text>
-        <Text style={{ fontFamily: f.title, fontSize: 46, color: c.ink, lineHeight: 50, marginBottom: 40 }}>
-          Tudo pronto{'\n'}para <Text style={{ fontFamily: f.titleItalic, color: c.violet }}>você.</Text>
+        <LogoL size={56} />
+        <Text style={{ fontFamily: f.title, fontSize: 26, color: c.text, lineHeight: 34, marginTop: 28, marginBottom: 28 }}>
+          Tudo pronto{'\n'}para <Text style={{ color: c.amber }}>você.</Text>
         </Text>
 
         {DEMO ? (
           <>
-            <Text style={{ fontFamily: f.light, color: c.ink2, marginBottom: 16 }}>
-              Versão de demonstração: dados fictícios, nada é salvo. Entre como administrador ou professor para explorar o app.
+            <Text style={{ fontFamily: f.regular, fontSize: 15, lineHeight: 22, color: c.muted, marginBottom: 12 }}>
+              Demonstração com dados fictícios. Nada é salvo.
             </Text>
           </>
         ) : (
@@ -55,8 +54,8 @@ export default function Login() {
         <Button text={busy ? 'Entrando…' : 'Entrar'} onPress={submit} disabled={busy || !email || !password} />
       )}
       <Text onPress={() => router.push('/disponibilidade')}
-        style={{ fontFamily: f.regular, color: c.violet, textAlign: 'center', marginTop: 28, letterSpacing: 0.5 }}>
-        Primeiro acesso? Veja os horários e contrate seu plano
+        style={{ fontFamily: f.bold, fontSize: 14, color: c.amber, textAlign: 'center', marginTop: 24, padding: 10 }}>
+        Primeiro acesso? Veja os horários
       </Text>
     </KeyboardAvoidingView>
   );

@@ -22,11 +22,12 @@ export type Order = {
 export function buildOrderMessage(o: Order): string {
   const lines = [
     `Olá! Aqui é ${o.name}, da ${STUDIO.name}.`,
-    o.kind === 'renovacao' ? `Estou renovando meu plano de ${o.monthLabel}.`
-      : o.kind === 'cadastro' ? 'Estou me cadastrando na Lyrics Hub e fechando meu primeiro plano.' : 'Estou fechando meus horários.',
+    o.kind === 'renovacao' ? `Estou renovando ${o.count === 1 ? 'um horário' : 'horários'} por mais ${o.monthLabel}.`
+      : o.kind === 'cadastro' ? 'Estou me cadastrando na Lyrics e fechando meu primeiro plano.' : 'Estou fechando meus horários.',
     ...(o.kind === 'cadastro' && o.email ? [`E-mail do cadastro: ${o.email}`] : []),
     '',
-    `Plano: ${o.count} ${o.count === 1 ? 'horário' : 'horários'} por semana`,
+    `Pacote de 4 semanas por horário: ${o.count} ${o.count === 1 ? 'horário' : 'horários'} (4 aulas em cada)`,
+    'A contagem de cada horário começa quando o pagamento dele for confirmado.',
     ...(o.slots.length ? [`${o.kind === 'renovacao' ? 'Horários' : 'Novos horários'}: ${o.slots.join(', ')}`] : []),
     `Valor por horário: ${brl(o.perSlotCents)}`,
     `Valor do pedido: ${brl(o.subtotalCents)}`,
@@ -52,6 +53,19 @@ export async function openWhatsApp(text: string) {
   }
   if (!STUDIO.whatsapp.replace(/\D/g, '')) throw new Error('O WhatsApp da Lyrics ainda não foi configurado no app.');
   const url = whatsappUrl(text);
+  if (Platform.OS === 'web') { window.open(url, '_blank'); return; }
+  await Linking.openURL(url);
+}
+
+// Abre o WhatsApp de uma pessoa (aluno ou professor) com a mensagem pronta. Número brasileiro: acrescenta o 55 se faltar.
+export const waLinkTo = (phone: string, text: string) => {
+  let d = phone.replace(/\D/g, '');
+  if (d.length <= 11) d = '55' + d;
+  return `https://wa.me/${d}?text=${encodeURIComponent(text)}`;
+};
+export async function openWhatsAppTo(phone: string, text: string) {
+  if (DEMO) { notify('WhatsApp (demonstração)', `Na versão real, o WhatsApp abre para ${phone} com esta mensagem:\n\n${text}`); return; }
+  const url = waLinkTo(phone, text);
   if (Platform.OS === 'web') { window.open(url, '_blank'); return; }
   await Linking.openURL(url);
 }

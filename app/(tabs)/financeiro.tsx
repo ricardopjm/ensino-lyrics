@@ -9,7 +9,7 @@ import { c, f, label } from '../../src/theme';
 import { Button, Card, Chip, Header, s } from '../../src/ui';
 
 const TONE = { pending: 'warn', paid: 'ok', overdue: 'bad' } as const;
-const TEXT = { pending: 'A RECEBER', paid: 'PAGO', overdue: 'ATRASADO' } as const;
+const TEXT = { pending: 'A receber', paid: 'Pago', overdue: 'Atrasado' } as const;
 
 export default function Financeiro() {
   const { user, ready } = useAuth();
@@ -43,7 +43,7 @@ export default function Financeiro() {
       (o.amount_cents === 0
         ? 'Nenhum pagamento é necessário (cupom de 100%). '
         : `Confirme que o Pix de ${brl(o.amount_cents)} caiu na conta. O valor passa a contar como recebido no Financeiro. `)
-        + (o.signup ? 'O acesso ao sistema é liberado agora.' : ''),
+        + ((o.signup ? 'O acesso ao sistema é liberado agora. ' : '') + (o.kind === 'adicional' ? 'A aula adicional é liberada; o plano não muda.' : 'O plano de 4 semanas começa a contar hoje.')),
       'Confirmar');
     if (!ok) return;
     try { await confirmOrder(o.id); load(); } catch (e: any) { notify('Não foi possível confirmar', e.message); }
@@ -67,16 +67,16 @@ export default function Financeiro() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.white }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 32 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 48, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
       <Header eyebrow="Somente administradores" title="Seu" em="financeiro." />
       <View style={{ flexDirection: 'row', paddingHorizontal: 24, gap: 12, marginBottom: 16 }}>
-        <View style={{ flex: 1, backgroundColor: c.lavender, borderRadius: 14, padding: 16 }}>
+        <View style={{ flex: 1, backgroundColor: c.card2, borderRadius: 14, padding: 18 }}>
           <Text style={label}>Recebido</Text>
-          <Text style={{ fontFamily: f.title, fontSize: 28, color: c.ink }}>{brl(received)}</Text>
+          <Text style={{ fontFamily: f.title, fontSize: 17, color: c.text }}>{brl(received)}</Text>
         </View>
-        <View style={{ flex: 1, backgroundColor: c.sand, borderRadius: 14, padding: 16 }}>
+        <View style={{ flex: 1, backgroundColor: c.card, borderRadius: 14, padding: 18 }}>
           <Text style={label}>A receber</Text>
-          <Text style={{ fontFamily: f.title, fontSize: 28, color: c.ink }}>{brl(open)}</Text>
+          <Text style={{ fontFamily: f.title, fontSize: 17, color: c.text }}>{brl(open)}</Text>
         </View>
       </View>
 
@@ -85,14 +85,14 @@ export default function Financeiro() {
           <Text style={[label, { paddingHorizontal: 24, marginBottom: 4, color: c.warn }]}>
             Aguardando confirmação · {orders.length}
           </Text>
-          <Text style={[s.muted, { paddingHorizontal: 24, marginBottom: 12, fontSize: 13 }]}>
+          <Text style={[s.muted, { paddingHorizontal: 24, marginBottom: 12, fontSize: 15 }]}>
             Confira se o Pix caiu e o comprovante enviado antes de confirmar.
           </Text>
           {orders.map((o) => (
             <Card key={o.id}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Text style={[s.body, { fontSize: 18 }]}>{o.teacher}</Text>
-                <Chip text={o.signup ? 'NOVO PROFESSOR' : o.kind === 'renovacao' ? 'RENOVAÇÃO' : 'NOVO PLANO'} tone="violet" />
+                <Chip text={o.signup ? 'Novo professor' : o.kind === 'renovacao' ? 'Renovação' : o.kind === 'adicional' ? 'Aula adicional' : 'Novo plano'} tone="violet" />
               </View>
               {o.signup ? (
                 <Text style={s.muted}>{o.email}{o.phone ? ` · ${o.phone}` : ''}</Text>
@@ -100,25 +100,28 @@ export default function Financeiro() {
               {o.kind === 'novo' && o.slots.length > 0 ? (
                 <Text style={s.muted}>{o.slots.map((x) => `${WEEKDAYS[x.weekday].slice(0, 3)} ${x.start}`).join(' · ')}</Text>
               ) : null}
-              {o.kind === 'renovacao' ? <Text style={s.muted}>Plano do mês {o.cycle.split('-').reverse().join('/')}</Text> : null}
+              {o.kind === 'renovacao' ? <Text style={s.muted}>Renova o plano por mais 4 semanas</Text> : null}
+              {o.kind === 'adicional' && o.note ? <Text style={s.muted}>{o.note}</Text> : null}
               {o.coupon_code ? (
                 <Text style={[s.muted, { color: c.ok }]}>Cupom {o.coupon_code} · − {brl(o.discount_cents)}</Text>
               ) : null}
-              <Text style={{ fontFamily: f.title, fontSize: 32, color: c.violet, marginTop: 4 }}>{brl(o.amount_cents)}</Text>
-              <Text style={[s.muted, { fontSize: 12 }]}>Pedido em {when(o.created_at)}</Text>
+              <Text style={{ fontFamily: f.title, fontSize: 20, color: c.amber, marginTop: 4 }}>{brl(o.amount_cents)}</Text>
+              <Text style={[s.muted, { fontSize: 14 }]}>Pedido em {when(o.created_at)}</Text>
               <View style={{ marginHorizontal: -24, marginTop: 4 }}>
                 <Button text="Confirmar pagamento" onPress={() => approve(o)} />
               </View>
               <Text onPress={() => reject(o)}
-                style={{ fontFamily: f.regular, color: c.bad, fontSize: 13, letterSpacing: 1, marginTop: 14, textAlign: 'center' }}>
-                RECUSAR PEDIDO
+                style={{ fontFamily: f.regular, color: c.bad, fontSize: 15, marginTop: 14, textAlign: 'center' }}>
+                Recusar pedido
               </Text>
             </Card>
           ))}
         </View>
       ) : null}
 
+      <Button text="Caixa e despesas da sala" onPress={() => router.push('/caixa')} />
       <Button text="Cupons de desconto" kind="line" onPress={() => router.push('/cupons')} />
+      <Button text="Relatório mensal em PDF" kind="amber" onPress={() => router.push('/relatorio-mensal')} />
       <View style={{ height: 16 }} />
       {others.map((x) => (
         <Card key={x.id}>
@@ -126,7 +129,7 @@ export default function Financeiro() {
             <Text style={[s.body, { fontSize: 18 }]}>{x.teacher}</Text>
             <Chip text={TEXT[x.status]} tone={TONE[x.status]} />
           </View>
-          {x.note ? <Text style={[s.body, { color: c.violet, marginBottom: 2 }]}>{x.note}</Text> : null}
+          {x.note ? <Text style={[s.body, { color: c.amber, marginBottom: 2 }]}>{x.note}</Text> : null}
           <Text style={s.muted}>{brl(x.cents)} · vence {x.due.split('-').reverse().join('/')}
             {x.method ? ` · ${x.method === 'pix' ? 'Pix' : 'Máquina'}` : ''}</Text>
           {x.status !== 'paid' && (choosing === x.id ? (
@@ -136,12 +139,12 @@ export default function Financeiro() {
                 {([['pix', 'Pix'], ['machine', 'Máquina']] as const).map(([m, name]) => (
                   <Pressable key={m} onPress={() => pay(x.id, m)} style={{
                     flex: 1, paddingVertical: 12, alignItems: 'center', borderRadius: 12, backgroundColor: c.violet }}>
-                    <Text style={{ fontFamily: f.regular, color: c.white }}>{name}</Text>
+                    <Text style={{ fontFamily: f.regular, color: c.text }}>{name}</Text>
                   </Pressable>
                 ))}
                 <Pressable onPress={() => setChoosing(null)} style={{
-                  flex: 1, paddingVertical: 12, alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: c.violet }}>
-                  <Text style={{ fontFamily: f.regular, color: c.violet }}>Cancelar</Text>
+                  flex: 1, paddingVertical: 12, alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: c.amber }}>
+                  <Text style={{ fontFamily: f.regular, color: c.amber }}>Cancelar</Text>
                 </Pressable>
               </View>
             </View>

@@ -1,5 +1,5 @@
-import { CormorantGaramond_300Light, CormorantGaramond_300Light_Italic } from '@expo-google-fonts/cormorant-garamond';
-import { Jost_300Light, Jost_400Regular } from '@expo-google-fonts/jost';
+import { SpaceGrotesk_400Regular, SpaceGrotesk_500Medium, SpaceGrotesk_600SemiBold } from '@expo-google-fonts/space-grotesk';
+import { Unbounded_600SemiBold } from '@expo-google-fonts/unbounded';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -21,19 +21,22 @@ function Guard() {
   useEffect(() => {
     if (!ready) return;
     const onLogin = segments[0] === 'login';
-    const isPublic = segments[0] === 'disponibilidade' || segments[0] === 'cadastro'; // grade de horários e cadastro: sem login
+    const isPublic = segments[0] === 'disponibilidade' || segments[0] === 'cadastro' || segments[0] === 'aulas'; // grade, cadastro e lista de professores: sem login
     if (!user && !onLogin && !isPublic) router.replace('/login');
     if (user && onLogin) router.replace('/');
   }, [user, ready, segments]);
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.white } }}>
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
       <Stack.Screen name="professor/novo" options={{ presentation: 'modal' }} />
       <Stack.Screen name="renovar" />
       <Stack.Screen name="cadastro" />
+      <Stack.Screen name="aulas" />
       <Stack.Screen name="aluno/novo" options={{ presentation: 'modal' }} />
       <Stack.Screen name="aluno/[id]" />
       <Stack.Screen name="cupons" />
+      <Stack.Screen name="relatorio-mensal" />
+      <Stack.Screen name="caixa" />
     </Stack>
   );
 }
@@ -41,10 +44,11 @@ function Guard() {
 // Etiqueta discreta para deixar claro que é a versão de demonstração (dados fictícios, nada é salvo).
 function DemoBadge() {
   const insets = useSafeAreaInsets();
-  if (!DEMO) return null;
+  const segments = useSegments();
+  if (!DEMO || segments[0] !== 'login') return null; // só na tela de entrada, para não cobrir o conteúdo
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 62, alignItems: 'center', zIndex: 50 }}>
-      <Text style={{ fontFamily: f.regular, fontSize: 10, letterSpacing: 1.5, color: c.white, backgroundColor: c.violet,
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 10, alignItems: 'center', zIndex: 50 }}>
+      <Text style={{ fontFamily: f.bold, fontSize: 10, color: c.onAmber, backgroundColor: c.amber,
         paddingHorizontal: 12, paddingVertical: 5, borderRadius: 12, overflow: 'hidden' }}>
         DEMONSTRAÇÃO · DADOS FICTÍCIOS · CUPOM: PROMO10
       </Text>
@@ -54,7 +58,7 @@ function DemoBadge() {
 
 export default function Root() {
   const [fontsLoaded, fontError] = useFonts({
-    CormorantGaramond_300Light, CormorantGaramond_300Light_Italic, Jost_300Light, Jost_400Regular,
+    SpaceGrotesk_400Regular, SpaceGrotesk_500Medium, SpaceGrotesk_600SemiBold, Unbounded_600SemiBold,
   });
   // Se as fontes demorarem ou falharem, abre o app mesmo assim (com a fonte padrão) em vez de tela branca.
   const [waited, setWaited] = useState(false);
@@ -65,7 +69,7 @@ export default function Root() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         <Guard />
         <DemoBadge />
       </AuthProvider>

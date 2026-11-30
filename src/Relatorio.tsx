@@ -45,21 +45,21 @@ export default function Relatorio() {
   const isThisWeek = iso(monday) === iso(mondayOf(new Date()));
 
   return (
-    <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: 32 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 40, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
       <Header eyebrow="Relatório semanal" title="Suas" em="aulas." />
 
       {/* navegação entre semanas */}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, marginBottom: 16 }}>
         <Pressable onPress={() => setMonday(addDays(monday, -7))} hitSlop={12}>
-          <Text style={{ fontFamily: f.regular, fontSize: 13, color: c.violet, letterSpacing: 1 }}>‹ ANTERIOR</Text>
+          <Text style={{ fontFamily: f.regular, fontSize: 15, color: c.amber }}>‹ ANTERIOR</Text>
         </Pressable>
         <View style={{ alignItems: 'center' }}>
-          <Text style={{ fontFamily: f.title, fontSize: 24, color: c.ink }}>{short(monday)} a {short(addDays(monday, 6))}</Text>
-          {isThisWeek ? <Text style={[label, { fontSize: 10 }]}>Esta semana</Text>
-            : <Text onPress={() => setMonday(mondayOf(new Date()))} style={[label, { fontSize: 10, color: c.violet }]}>VOLTAR PARA ESTA SEMANA</Text>}
+          <Text style={{ fontFamily: f.title, fontSize: 15, color: c.text }}>{short(monday)} a {short(addDays(monday, 6))}</Text>
+          {isThisWeek ? <Text style={[label, { fontSize: 12 }]}>Esta semana</Text>
+            : <Text onPress={() => setMonday(mondayOf(new Date()))} style={[label, { fontSize: 12, color: c.amber }]}>Voltar para esta semana</Text>}
         </View>
         <Pressable onPress={() => setMonday(addDays(monday, 7))} hitSlop={12}>
-          <Text style={{ fontFamily: f.regular, fontSize: 13, color: c.violet, letterSpacing: 1 }}>PRÓXIMA ›</Text>
+          <Text style={{ fontFamily: f.regular, fontSize: 15, color: c.amber }}>Próxima ›</Text>
         </Pressable>
       </View>
 
@@ -94,12 +94,12 @@ export default function Relatorio() {
                 </Text>
                 {list.map((r) => {
                   const tone = r.status === 'aula' ? 'ok' : r.status === 'falta' ? 'bad' : r.lesson_date <= today ? 'warn' : 'violet';
-                  const text = r.status === 'aula' ? 'AULA DADA' : r.status === 'falta' ? 'FALTA' : r.lesson_date <= today ? 'SEM REGISTRO' : 'PREVISTA';
+                  const text = r.status === 'aula' ? 'Aula dada' : r.status === 'falta' ? 'Falta' : r.lesson_date <= today ? 'Sem registro' : 'Prevista';
                   return (
                     <Card key={r.slot_id + r.lesson_date}
                       onPress={() => router.push({ pathname: '/horario/[id]', params: { id: r.slot_id, date: r.lesson_date } })}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Text style={{ fontFamily: f.title, fontSize: 26, color: c.ink }}>{r.start}</Text>
+                        <Text style={{ fontFamily: f.title, fontSize: 16, color: c.text }}>{r.start}</Text>
                         <Chip text={text} tone={tone} />
                       </View>
                       <Text style={s.body}>{r.student ?? 'Sem aluno'}</Text>

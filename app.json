@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Lyrics Hub",
+    "name": "Lyrics",
     "slug": "lyrics-hub",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#672A82",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -24,15 +24,22 @@
       "favicon": "./assets/favicon.png",
       "output": "single",
       "bundler": "metro",
-      "name": "Lyrics Hub",
-      "shortName": "Lyrics Hub",
+      "name": "Lyrics",
+      "shortName": "Lyrics",
       "themeColor": "#FDFCFE",
       "backgroundColor": "#FDFCFE"
     },
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#672A82",
+          "imageWidth": 200
+        }
+      ],
       [
         "expo-notifications",
         {

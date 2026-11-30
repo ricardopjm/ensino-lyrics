@@ -6,9 +6,9 @@ import { useAuth } from '../../src/lib/auth';
 import { addEvent, Event, getSlot, listEvents, listStudents, setSlotStudent, Slot, Student, WEEKDAYS } from '../../src/lib/data';
 import { notify } from '../../src/notify';
 import { c, f, label } from '../../src/theme';
-import { Button, Card, Chip, Field, s } from '../../src/ui';
+import { Button, Card, Chip, Choice, Field, s } from '../../src/ui';
 
-const KIND = { aula: 'AULA', falta: 'FALTA', troca: 'TROCA', obs: 'NOTA', pagamento: 'PAGAMENTO' } as const;
+const KIND = { aula: 'Aula', falta: 'Falta', troca: 'Troca', obs: 'Nota', pagamento: 'Pagamento' } as const;
 const TONE = { aula: 'ok', falta: 'bad', troca: 'warn', obs: 'violet', pagamento: 'ok' } as const;
 
 // Data local em AAAA-MM-DD, com deslocamento de dias.
@@ -18,16 +18,6 @@ const isoDay = (offset = 0) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const fmt = (iso: string) => iso.split('-').reverse().slice(0, 2).join('/');
-
-function Choice({ text, on, onPress }: { text: string; on: boolean; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} style={{
-      borderWidth: 1, borderColor: on ? c.violet : c.lilac, backgroundColor: on ? c.violet : c.white,
-      borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 }}>
-      <Text style={{ fontFamily: f.regular, fontSize: 13, color: on ? c.white : c.ink }}>{text}</Text>
-    </Pressable>
-  );
-}
 
 export default function Horario() {
   const { id, date } = useLocalSearchParams<{ id: string; date?: string }>();
@@ -72,11 +62,11 @@ export default function Horario() {
   };
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.white }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 40 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 40 }}>
       <View style={{ paddingHorizontal: 24, marginBottom: 20 }}>
-        <Text onPress={() => router.back()} style={[label, { color: c.violet, marginBottom: 12 }]}>← Voltar</Text>
-        <Text style={label}>{slot ? `${WEEKDAYS[slot.weekday]} · ${slot.room}` : ''}</Text>
-        <Text style={{ fontFamily: f.title, fontSize: 40, color: c.ink }}>
+        <Text onPress={() => router.back()} style={[label, { color: c.amber, marginBottom: 12 }]}>← Voltar</Text>
+        <Text style={label}>{slot ? WEEKDAYS[slot.weekday] : ''}</Text>
+        <Text style={{ fontFamily: f.title, fontSize: 24, color: c.text }}>
           {slot?.start} – {slot?.end}
         </Text>
         {user?.role === 'admin' && slot ? <Text style={s.muted}>{slot.teacher}</Text> : null}

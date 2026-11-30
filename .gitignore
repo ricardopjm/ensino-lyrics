@@ -48,3 +48,19 @@ yarn-error.*
 .claude/
 supabase/.temp/
 dist-demo/
+
+# --- arquivos de sistema e de trabalho ---
+._*
+.DS_Store
+dist-novo/
+dist-*/
+
+# referências visuais e marca (não publicar)
+assets/14f2bbbd2b7a94d06acf8ca2dcda08e2.jpg
+assets/galeria-de-designs-de-interface-para-aplicativos-16.png
+assets/gerenciamento-domestico-inteligente_23-2148609717.avif
+assets/Marca*.pdf
+
+# scripts de operação com dados pessoais
+supabase/*zerar*.sql
+supabase/*conferir*.sql

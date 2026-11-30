@@ -10,10 +10,10 @@ export default function Disponibilidade() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ flex: 1, backgroundColor: c.white, paddingTop: insets.top }}>
+    <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top }}>
       <Text
         onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-        style={[label, { color: c.violet, paddingHorizontal: 24, paddingTop: 12 }]}>
+        style={[label, { color: c.amber, paddingHorizontal: 24, paddingTop: 12 }]}>
         ← Voltar
       </Text>
       <Horarios />

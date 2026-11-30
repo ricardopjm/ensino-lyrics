@@ -2,7 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useAuth } from './lib/auth';
-import { Student, listStudents } from './lib/data';
+import { Student, WEEKDAYS, listStudents } from './lib/data';
 import { c, f } from './theme';
 import { Button, Card, Header, s } from './ui';
 
@@ -20,19 +20,21 @@ export default function AlunosList() {
   }, [user]));
 
   return (
-    <ScrollView contentContainerStyle={{ paddingTop: 8, paddingBottom: 32 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 40, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
       <Header eyebrow={list ? plural(list.length, 'aluno', 'alunos') : 'Seus alunos'} title="Seus" em="alunos." />
       {error ? <Text style={[s.body, { color: c.bad, paddingHorizontal: 24 }]}>{error}</Text> : null}
       {list && list.length === 0 ? (
         <Text style={[s.muted, { paddingHorizontal: 24, marginBottom: 16 }]}>
-          Você ainda não cadastrou nenhum aluno. Cadastre, escolha o aluno em cada horário e acompanhe o histórico de cada um.
+          Nenhum aluno ainda. Cadastre e coloque cada um no seu horário.
         </Text>
       ) : null}
       {(list ?? []).map((st) => (
         <Card key={st.id} onPress={() => router.push(`/aluno/${st.id}`)}>
-          <Text style={{ fontFamily: f.title, fontSize: 26, color: c.ink }}>{st.name}</Text>
-          <View style={{ flexDirection: 'row', gap: 16, marginTop: 4 }}>
-            <Text style={s.muted}>{plural(st.slots, 'horário', 'horários')}</Text>
+          <Text style={{ fontFamily: f.bold, fontSize: 18, color: c.text }}>{st.name}</Text>
+          <Text style={[s.body, { color: c.amber, marginTop: 4 }]}>
+            {st.schedule.length ? st.schedule.map((x) => `${WEEKDAYS[x.weekday]} ${x.start}`).join(' · ') : 'Sem horário · toque para colocar na agenda'}
+          </Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 4 }}>
             <Text style={s.muted}>{plural(st.done, 'aula dada', 'aulas dadas')}</Text>
             {st.missed > 0 ? <Text style={[s.muted, { color: c.bad }]}>{plural(st.missed, 'falta', 'faltas')}</Text> : null}
           </View>
