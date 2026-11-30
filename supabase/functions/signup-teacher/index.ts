@@ -34,7 +34,11 @@ Deno.serve(async (req) => {
   const email = String(body.email ?? '').trim().toLowerCase();
   const phone = String(body.phone ?? '').trim();
   const password = String(body.password ?? '');
+  const instruments: string[] = Array.isArray(body.instruments)
+    ? body.instruments.map((x: unknown) => String(x).trim().slice(0, 30)).filter(Boolean).slice(0, 8) : [];
+  const listed = body.listed !== false; // aparece na lista de professores para alunos (pode desligar depois)
   if (name.length < 3 || name.length > 80) return json({ error: 'Informe o seu nome completo.' }, 400);
+  if (phone.replace(/\D/g, '').length < 10) return json({ error: 'Informe o seu WhatsApp com DDD. É por ele que os alunos chegam até você.' }, 400);
   if (!EMAIL.test(email)) return json({ error: 'E-mail inválido.' }, 400);
   if (password.length < 8) return json({ error: 'A senha precisa ter ao menos 8 caracteres.' }, 400);
   if (picks.length < 1 || picks.length > 20) return json({ error: 'Escolha de 1 a 20 horários.' }, 400);
@@ -57,7 +61,7 @@ Deno.serve(async (req) => {
     // Cadastro anterior que nunca foi pago (recusado ou expirado): reaproveita a conta.
     const { error: uErr } = await admin.auth.admin.updateUserById(existing.id, { password, user_metadata: { name } });
     if (uErr) return json({ error: uErr.message }, 400);
-    await admin.from('profiles').update({ name, phone, pending_signup: true, active: false }).eq('id', existing.id);
+    await admin.from('profiles').update({ name, phone, instruments, listed, pending_signup: true, active: false }).eq('id', existing.id);
     userId = existing.id;
   } else {
     const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name } });
@@ -69,7 +73,7 @@ Deno.serve(async (req) => {
     userId = data.user.id;
     created = true;
     const { error: pErr } = await admin.from('profiles')
-      .insert({ id: userId, role: 'teacher', name, email, phone, active: false, pending_signup: true });
+      .insert({ id: userId, role: 'teacher', name, email, phone, instruments, listed, active: false, pending_signup: true });
     if (pErr) { await admin.auth.admin.deleteUser(userId); return json({ error: pErr.message }, 400); }
   }
 

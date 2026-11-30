@@ -27,13 +27,19 @@ Deno.serve(async (req) => {
   // 2. Valida os dados.
   const { name, email, phone, password } = await req.json();
   if (!name || !email) return json({ error: 'Nome e e-mail são obrigatórios.' }, 400);
+  if (String(phone ?? '').replace(/\D/g, '').length < 10) return json({ error: 'O WhatsApp do professor é obrigatório (com DDD).' }, 400);
   if (!password || String(password).length < 8) return json({ error: 'A senha provisória precisa ter ao menos 8 caracteres.' }, 400);
 
   // 3. Cria o usuário já confirmado, com a senha provisória que o admin passou ao professor.
   const { data, error } = await admin.auth.admin.createUser({
     email, password, email_confirm: true, user_metadata: { name },
   });
-  if (error) return json({ error: error.message }, 400);
+  if (error) {
+    const m = error.message.toLowerCase();
+    return json({ error: m.includes('registered') || m.includes('already')
+      ? 'Este e-mail já tem cadastro. Se é o seu, não precisa cadastrar de novo: use Conta > Sua vitrine para alunos.'
+      : m.includes('password') ? 'Senha fraca. Use ao menos 8 caracteres.' : error.message }, 400);
+  }
 
   const { error: pErr } = await admin.from('profiles').insert({
     id: data.user.id, role: 'teacher', name, email, phone,
