@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyrics | Sala para professores de música</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Uma sala completa, isolada e equipada para professores de música darem aula por mês, em São José dos Campos. Condição especial de lançamento para os 10 primeiros professores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#090610; --violeta:#672A82; --app:#140A1E; --neon:#B44CFF;
+  --ambar1:#E3B26B; --ambar2:#CE9650; --ambar-t1:#F5D9A5; --ambar-t2:#D9A55B; --ambar-escuro:#1A0F08;
+  --lilas:#B084E8; --lilas2:#CDBCE0; --texto:#14091F; --apoio:#5A4D66; --roxo1:#672A82; --roxo2:#A24BFF;
+  --curva:22px 22px 22px 90px;
+  --gutter:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--preto);color:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* tipografia */
+.t{font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.04}
+h1.t{font-size:clamp(38px,7vw,100px)}
+h2.t{font-size:clamp(28px,4.4vw,62px)}
+h3.t{font-size:clamp(16px,1.7vw,22px);font-weight:800}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.lead{font-size:clamp(17px,1.5vw,21px);max-width:46ch}
+.amb{background:linear-gradient(90deg,var(--ambar-t1),var(--ambar-t2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rox{background:linear-gradient(90deg,var(--roxo1),var(--roxo2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* seções */
+section{position:relative;padding:clamp(56px,7vw,100px) var(--gutter);overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.escura{background:
+  radial-gradient(circle at 88% 6%,rgba(160,60,255,.5),transparent 42%),
+  radial-gradient(circle at 6% 98%,rgba(227,178,107,.14),transparent 40%),
+  var(--preto);color:#fff}
+.escura::before,.clara::before{content:"";position:absolute;inset:0;background-size:90px 90px;pointer-events:none}
+.escura::before{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+.clara{background:
+  radial-gradient(circle at 88% 6%,rgba(176,132,232,.6),transparent 42%),
+  radial-gradient(circle at 6% 98%,rgba(190,150,236,.4),transparent 40%),
+  #fff;color:var(--texto)}
+.clara::before{background-image:linear-gradient(rgba(103,42,130,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(103,42,130,.07) 1px,transparent 1px)}
+.clara .apoio{color:var(--apoio)}
+.escura .apoio{color:rgba(255,255,255,.72)}
+
+/* topo */
+.topo{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px var(--gutter)}
+.logo svg{width:44px;height:auto;filter:drop-shadow(0 0 14px rgba(180,76,255,.6))}
+.logo svg path,.logo svg rect{fill:#fff}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:14px;font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;padding:20px 28px;border-radius:14px 14px 14px 40px;white-space:nowrap;background:linear-gradient(90deg,var(--ambar1),var(--ambar2));color:var(--ambar-escuro);box-shadow:0 10px 40px rgba(227,178,107,.28);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(227,178,107,.4)}
+.btn.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none}
+.clara .btn.sec{color:var(--texto);border-color:rgba(20,9,31,.3)}
+.btn.pq{font-size:12px;padding:13px 20px;border-radius:12px 12px 12px 26px;box-shadow:0 6px 24px rgba(227,178,107,.3)}
+.btn.escuro{background:var(--ambar-escuro);color:var(--ambar-t1);box-shadow:0 12px 30px rgba(26,15,8,.35);width:100%;justify-content:center}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+
+/* hero */
+.hero{min-height:92svh;display:flex;align-items:center;padding-top:130px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.hero h1{margin:22px 0 24px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .btn{font-size:14px;padding:19px 24px}
+.foto{border-radius:var(--curva);overflow:hidden;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover}
+.hero .foto{aspect-ratio:4/4.6;border-radius:30px 30px 30px 250px;box-shadow:0 0 60px rgba(160,60,255,.35),0 0 0 1px rgba(180,76,255,.5)}
+.selo{position:absolute;left:-26px;bottom:44px;background:linear-gradient(135deg,var(--ambar1),var(--ambar2));color:var(--ambar-escuro);padding:22px 30px 22px 28px;border-radius:18px 18px 18px 56px;transform:rotate(-4deg);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.selo small{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.selo b{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(15px,1.9vw,28px);line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;display:block;margin:7px 0 9px}
+.selo span{font-size:13px;font-weight:700}
+/* neon âmbar em volta do selo */
+.selo{box-shadow:0 0 0 1px rgba(255,232,185,.7),0 0 14px rgba(227,178,107,.9),0 0 38px rgba(227,178,107,.6),0 0 80px rgba(206,150,80,.45);animation:neonAmbar 3s ease-in-out infinite}
+@keyframes neonAmbar{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,232,185,.6),0 0 12px rgba(227,178,107,.75),0 0 32px rgba(227,178,107,.5),0 0 66px rgba(206,150,80,.35)}
+  50%{box-shadow:0 0 0 1px rgba(255,236,196,.85),0 0 20px rgba(235,190,115,1),0 0 50px rgba(227,178,107,.75),0 0 100px rgba(206,150,80,.55)}}
+@media (prefers-reduced-motion:reduce){.selo{animation:none}}
+
+/* novidade + valor (junto) */
+.vn .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.vn h2{margin:16px 0 20px}
+.vn .lead{margin-bottom:28px}
+.vn .frase{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(14px,1.3vw,17px);text-transform:uppercase;line-height:1.25;margin-bottom:16px}
+.mini{display:grid;gap:12px}
+.mini div{display:flex;gap:18px;align-items:center;padding:18px 26px 18px 28px;background:linear-gradient(135deg,#7D35AD,#5B2084);border-radius:18px 18px 18px 56px;box-shadow:0 12px 32px rgba(91,32,132,.32);color:#F0C98A}
+.mini .num{font-size:15px;min-width:26px;color:var(--ambar1)}
+.mini h3{font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.mini p{font-size:15px;color:rgba(240,201,138,.88);line-height:1.4;margin-top:3px}
+.num{font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;color:var(--ambar1);letter-spacing:.1em}
+
+/* estrutura */
+.cab{max-width:760px;margin-bottom:clamp(28px,4vw,48px)}
+.cab h2{margin:14px 0 16px}
+.pilares{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{grid-column:span 2;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:24px 24px 24px 90px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:nth-of-type(n+4){grid-column:span 3}
+.card:hover{transform:translateY(-6px);border-color:rgba(180,76,255,.6)}
+.card .foto{border-radius:0;aspect-ratio:16/9}
+.card:nth-of-type(n+4) .foto{aspect-ratio:16/6.5}
+.card .corpo{padding:20px 26px 28px}
+.card h3{margin:8px 0 8px}
+.card p{color:rgba(255,255,255,.74);font-size:16px;line-height:1.5}
+
+/* promoção */
+.promo{grid-column:1/-1;position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1.15fr .85fr;gap:clamp(20px,2.4vw,40px);align-items:center;margin-top:12px;padding:clamp(48px,5vw,60px) clamp(28px,4vw,56px) clamp(30px,4vw,48px);color:var(--ambar-escuro);background:
+  radial-gradient(circle at 85% 0%,rgba(255,255,255,.38),transparent 45%),
+  linear-gradient(135deg,var(--ambar1),var(--ambar2));
+  border-radius:32px 32px 32px 160px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 80px rgba(227,178,107,.3),0 0 120px rgba(180,76,255,.25)}
+.promo::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:brilho 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes brilho{0%,55%{left:-60%}100%{left:130%}}
+.fita{position:absolute;top:0;left:0;background:var(--preto);color:var(--ambar-t1);font-family:'Unbounded',sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:14px 28px 14px 32px;border-radius:0 0 22px 0;box-shadow:0 0 22px rgba(180,76,255,.55),inset 0 0 0 1px rgba(180,76,255,.7)}
+.promo .num{color:rgba(26,15,8,.62)}
+.promo h3{margin:12px 0 12px;font-size:clamp(22px,2.6vw,34px)}
+.promo p{color:rgba(26,15,8,.85);font-size:17px;max-width:40ch}
+.promo-preco{text-align:center;position:relative;z-index:1}
+.promo-preco small,.promo-vagas small{display:block;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.promo-preco b{display:block;font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(64px,8.4vw,120px);line-height:1;letter-spacing:-.05em;margin:6px 0;white-space:nowrap}
+.promo-preco span{display:inline-block;background:var(--ambar-escuro);color:var(--ambar-t1);font-weight:700;font-size:15px;padding:9px 18px;border-radius:10px 10px 10px 22px}
+.promo-vagas{position:relative;z-index:1}
+.slots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:16px 0 22px;max-width:380px}
+.slots i{aspect-ratio:1/1.5;border-radius:6px 6px 6px 12px;background:var(--ambar-escuro);box-shadow:0 0 0 2px rgba(26,15,8,.15)}
+@media (prefers-reduced-motion:reduce){.promo::after{animation:none;display:none}}
+
+/* oferta + fechamento */
+.oferta .quadro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.oferta h2{margin:16px 0 20px}
+.clara .passos li{color:var(--texto)}
+.cartao{background:var(--app);color:#fff;border:2px solid var(--neon);border-radius:28px 28px 28px 120px;padding:clamp(28px,4vw,48px);box-shadow:0 0 40px rgba(180,76,255,.35),inset 0 0 40px rgba(180,76,255,.08)}
+.cartao .apoio{color:rgba(255,255,255,.75)}
+.cartao .preco-g{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(52px,6.4vw,92px);line-height:1;letter-spacing:-.04em;margin:12px 0 10px;white-space:nowrap}
+.cartao .preco-g small{display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ambar-t1);margin-top:12px}
+.cupom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:22px 0;padding:16px 20px;border:2px dashed var(--ambar1);border-radius:14px 14px 14px 36px;background:rgba(227,178,107,.08)}
+.cupom span{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ambar-t1)}
+.cupom b{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;color:var(--ambar-t1);letter-spacing:.04em}
+.passos{list-style:none;display:grid;gap:12px;margin-top:6px}
+.passos li{display:flex;gap:16px;align-items:flex-start;font-size:18px}
+.passos .num{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:12px 12px 12px 22px;background:linear-gradient(135deg,var(--ambar1),var(--ambar2));color:var(--ambar-escuro);font-size:14px}
+.notas{margin-top:16px;font-size:14px;color:rgba(255,255,255,.55)}
+.visita{display:flex;justify-content:center;align-items:center;gap:18px 26px;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);padding-top:clamp(28px,4vw,40px);border-top:1px solid rgba(103,42,130,.2);text-align:center}
+.visita p{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(15px,1.5vw,19px);text-transform:uppercase;line-height:1.2}
+
+footer{padding:30px var(--gutter);background:var(--preto);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:14px;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.08)}
+footer .logo svg{width:30px;filter:none}
+.rodape-info{display:grid;gap:4px;text-align:right}
+.rodape-info a{color:rgba(255,255,255,.85);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.rodape-info a:hover{color:var(--ambar-t1)}
+.visita .btn svg{width:20px;height:20px}
+
+/* barra fixa */
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(9,6,16,.88) 45%);transform:translateY(130%);transition:transform .4s ease;pointer-events:none}
+.fixa.on{transform:none}
+.fixa .btn{pointer-events:auto;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.2)}
+.fixa .btn em{font-style:normal;opacity:.7;font-weight:700;margin-left:2px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.fixa{transition:none}}
+
+/* responsivo */
+@media (max-width:980px){
+  .hero .grid,.vn .grid,.oferta .quadro{grid-template-columns:1fr}
+  .hero{padding-top:110px;min-height:auto}
+  .hero .foto{aspect-ratio:4/3.4;max-width:560px}
+  .selo{left:10px;padding:18px 22px 18px 22px}
+  .selo b{font-size:clamp(15px,4.4vw,28px)}
+  .pilares{grid-template-columns:1fr 1fr}
+  .card,.card:nth-of-type(n+4){grid-column:auto}
+  .card:nth-of-type(n+4) .foto{aspect-ratio:16/9}
+  .promo{grid-template-columns:1fr;padding-top:76px}
+  .promo-preco{text-align:left}
+}
+@media (max-width:640px){
+  .pilares{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center;padding:19px 22px}
+  .topo .btn,.btn.pq{width:auto;padding:12px 16px}
+  .fixa .btn{width:100%}
+  .cupom{flex-direction:column;align-items:flex-start}
+  footer{flex-direction:column;align-items:flex-start}
+  .rodape-info{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="escura hero" id="topo">
+  <div class="topo">
+    <a class="logo" href="#topo" aria-label="Lyrics">
+      <svg viewBox="0 0 645 727" aria-hidden="true"><path d="M18 0H195A18 18 0 0 1 213 18V498A16 16 0 0 0 229 514H416A16 16 0 0 1 432 530V711A16 16 0 0 1 416 727H272C130 727 0 560 0 463V18A18 18 0 0 1 18 0Z"/><rect x="432" y="295" width="213" height="219" rx="16"/></svg>
+    </a>
+    <a class="btn pq" href="#oferta">Garantir minha vaga</a>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eyebrow amb">Lyrics · Hub de ensino musical</p>
+        <h1 class="t">Quem ensina merece um lugar à <span class="amb">altura.</span></h1>
+        <p class="lead apoio">Uma sala completa, isolada e equipada para você dar aula do jeito que o seu trabalho merece.</p>
+        <div class="acoes">
+          <a class="btn" href="#oferta">Garantir minha vaga
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn sec" href="#estrutura">Ver o que oferecemos</a>
+        </div>
+      </div>
+      <div style="position:relative" class="rv">
+        <div class="foto"><img src="img/27677835.jpg" alt="Sala de música com violão e baixo, iluminação violeta e equipamentos de gravação"></div>
+        <div class="selo">
+          <small>10 primeiros professores</small>
+          <b>Valor promocional</b>
+          <span>Por horário - 3 primeiros meses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOVIDADE + VALOR ============ -->
+<section class="clara vn" id="novidade">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <p class="eyebrow rox">Uma novidade no mercado</p>
+        <h2 class="t">Quem chega primeiro, se destaca <span class="rox">primeiro.</span></h2>
+        <p class="lead apoio">A Lyrics é um coworking mensal feito para quem ensina música. Você reserva horários fixos em uma sala completa e atende seus alunos em um ambiente preparado. Quem entra agora constrói o nome dentro do hub desde o começo.</p>
+        <a class="btn" href="#oferta">Garantir minha vaga
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="rv">
+        <p class="frase">Preço é o que você paga. <span class="rox">Valor é o que você leva.</span></p>
+        <div class="mini">
+          <div><span class="num">01</span><span><h3>Imagem profissional</h3><p>Alunos e pais enxergam estrutura de verdade.</p></span></div>
+          <div><span class="num">02</span><span><h3>Mais recursos na aula</h3><p>Instrumentos, amplificação e TV prontos.</p></span></div>
+          <div><span class="num">03</span><span><h3>Conteúdo e autoridade</h3><p>Cenário pronto para mostrar o seu trabalho.</p></span></div>
+          <div><span class="num">04</span><span><h3>Posição de pioneiro</h3><p>Seja um dos primeiros nomes do hub.</p></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESTRUTURA + PROMOÇÃO ============ -->
+<section class="escura" id="estrutura">
+  <div class="wrap">
+    <div class="cab rv">
+      <p class="eyebrow amb">O que você encontra</p>
+      <h2 class="t">Tudo pronto para você <span class="amb">ensinar.</span></h2>
+    </div>
+    <div class="pilares">
+      <article class="card rv">
+        <div class="foto"><img src="img/7520968.jpg" alt="Professor e aluno em aula de violão em sala com iluminação moderna" loading="lazy"></div>
+        <div class="corpo">
+          <span class="num">01</span>
+          <h3 class="t">Profissionalização do seu trabalho</h3>
+          <p>Horário fixo e sala própria. Seu aluno percebe, e a sua aula passa a valer mais.</p>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="foto"><img src="img/8197270.jpg" alt="Guitarra, baixo e amplificadores dentro de uma sala de ensaio" loading="lazy"></div>
+        <div class="corpo">
+          <span class="num">02</span>
+          <h3 class="t">Equipamentos de qualidade</h3>
+          <p>Instrumentos e amplificadores prontos, sem carregar o seu estúdio nas costas.</p>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="foto"><img src="img/27127440.jpg" alt="TV fixada em parede de madeira com poltronas" loading="lazy"></div>
+        <div class="corpo">
+          <span class="num">03</span>
+          <h3 class="t">TV à sua disposição</h3>
+          <p>Partitura, videoaula, play-along. Mais recursos e mais didática.</p>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="foto"><img src="img/8197227.jpg" alt="Bateria em sala com paredes de madeira" loading="lazy"></div>
+        <div class="corpo">
+          <span class="num">04</span>
+          <h3 class="t">Ambiente 100% isolado</h3>
+          <p>Uma sala só sua no seu horário, sem interferência de fora e sem limite para a aula.</p>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="foto"><img src="img/7120857.jpg" alt="Musicista gravando vídeo com câmera em tripé" loading="lazy"></div>
+        <div class="corpo">
+          <span class="num">05</span>
+          <h3 class="t">Disponível para gravar conteúdo</h3>
+          <p>Cenário pronto para vídeos e cortes. Mais conteúdo no seu perfil, mais alunos até você.</p>
+        </div>
+      </article>
+      <article class="promo rv" aria-label="Promoção de lançamento">
+        <div class="fita">Promoção de lançamento</div>
+        <div class="promo-txt">
+          <span class="num">06 · Valores justos</span>
+          <h3 class="t">Quem ensina precisa ganhar bem.</h3>
+          <p>O horário não pode pesar no bolso. Por isso, os primeiros que entrarem têm um valor de lançamento.</p>
+        </div>
+        <div class="promo-preco">
+          <small>Só para os primeiros</small>
+          <b>10</b>
+          <span>vagas com valor de lançamento</span>
+        </div>
+        <div class="promo-vagas">
+          <small>Vagas de lançamento</small>
+          <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <a class="btn escuro" href="#oferta">Ver o valor de lançamento
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA + FECHAMENTO ============ -->
+<section class="clara oferta" id="oferta">
+  <div class="wrap">
+    <div class="quadro">
+      <div class="rv">
+        <p class="eyebrow rox">Condição de lançamento</p>
+        <h2 class="t">Os 10 primeiros entram com <span class="rox">valor especial.</span></h2>
+        <p class="lead apoio" style="margin-bottom:26px">Você escolhe o horário, aplica o cupom na hora da compra e começa a ensinar.</p>
+        <ol class="passos">
+          <li><span class="num">1</span><span>Escolha o seu horário fixo na grade da Lyrics.</span></li>
+          <li><span class="num">2</span><span>Use o cupom na compra para liberar o valor de lançamento.</span></li>
+          <li><span class="num">3</span><span>Chegue, ensine e cresça em um espaço que valoriza o seu trabalho.</span></li>
+        </ol>
+      </div>
+      <div class="cartao rv">
+        <p class="eyebrow amb">10 vagas de lançamento</p>
+        <div class="preco-g">R$ 120<small>por horário</small></div>
+        <p class="apoio">Valor válido pelos 3 primeiros meses para os 10 primeiros professores.</p>
+        <div class="cupom"><span>Cupom</span><b>10PRIMEIROS</b></div>
+        <a class="btn" href="https://wa.me/5512982088687?text=Ol%C3%A1!%20Quero%20garantir%20minha%20vaga%20na%20promo%C3%A7%C3%A3o%20de%20lan%C3%A7amento%20da%20Lyrics." target="_blank" rel="noopener" style="width:100%;justify-content:center">Garantir minha vaga
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+        <p class="notas">Mensalidade por horário fixo semanal. Vagas limitadas aos 10 primeiros professores.</p>
+      </div>
+    </div>
+    <div class="visita rv">
+      <p>Quer conhecer a sala antes de decidir?</p>
+      <a class="btn sec" href="https://wa.me/5512982088687?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20%C3%A0%20sala%20da%20Lyrics." target="_blank" rel="noopener">Agendar uma visita</a>
+      <a class="btn sec" href="https://www.instagram.com/ensino.lyrics/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+        @ensino.lyrics</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#topo" aria-label="Lyrics">
+    <svg viewBox="0 0 645 727" aria-hidden="true"><path d="M18 0H195A18 18 0 0 1 213 18V498A16 16 0 0 0 229 514H416A16 16 0 0 1 432 530V711A16 16 0 0 1 416 727H272C130 727 0 560 0 463V18A18 18 0 0 1 18 0Z"/><rect x="432" y="295" width="213" height="219" rx="16"/></svg>
+  </a>
+  <div class="rodape-info">
+    <span>Lyrics · Onde a música é valorizada.</span>
+    <a href="index.html">← Voltar aos links</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Av.+Cassiop%C3%A9ia+118+Jardim+Sat%C3%A9lite+S%C3%A3o+Jos%C3%A9+dos+Campos+SP" target="_blank" rel="noopener">Av. Cassiopéia 118, Sala 3 · Jardim Satélite · São José dos Campos · SP</a>
+    <a href="https://www.instagram.com/ensino.lyrics/" target="_blank" rel="noopener">Instagram @ensino.lyrics</a>
+  </div>
+</footer>
+
+<!-- barra fixa com o botão da promoção -->
+<div class="fixa" id="fixa">
+  <a class="btn" href="#oferta">Garantir minha vaga
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+
+  // barra fixa: aparece depois do hero e some quando a oferta está na tela
+  var fixa=document.getElementById('fixa'),passouHero=false,naOferta=false;
+  function atualiza(){fixa.classList.toggle('on',passouHero&&!naOferta)}
+  new IntersectionObserver(function(es){passouHero=!es[0].isIntersecting;atualiza()},{threshold:0}).observe(document.getElementById('topo'));
+  new IntersectionObserver(function(es){naOferta=es[0].isIntersecting;atualiza()},{threshold:.15}).observe(document.getElementById('oferta'));
+})();
+</script>
+</body>
+</html>

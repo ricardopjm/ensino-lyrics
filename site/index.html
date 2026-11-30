@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lyrics | Salas para professores de música</title>
+<meta name="description" content="Onde a música é valorizada. Salas completas para professores darem aula, por mês. São José dos Campos.">
+<meta name="theme-color" content="#090610">
+<meta property="og:title" content="Lyrics | Salas para professores de música">
+<meta property="og:description" content="Agende sua aula, acesse a área dos professores ou saiba mais sobre a Lyrics.">
+<meta property="og:image" content="img/sala.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#090610; --violeta:#672A82; --app:#140A1E; --neon:#B44CFF;
+  --ambar1:#E3B26B; --ambar2:#CE9650; --ambar-t1:#F5D9A5; --ambar-t2:#D9A55B; --ambar-escuro:#1A0F08;
+  --lilas:#B084E8; --lilas2:#CDBCE0; --texto:#14091F; --apoio:#5A4D66; --roxo1:#672A82; --roxo2:#A24BFF;
+  --curva:22px 22px 22px 90px;
+  --gutter:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--preto);color:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+section{position:relative;overflow:hidden}
+.escura{background:radial-gradient(circle at 88% 6%,rgba(160,60,255,.5),transparent 42%),radial-gradient(circle at 6% 98%,rgba(227,178,107,.14),transparent 40%),var(--preto);color:#fff}
+.escura::before{content:"";position:absolute;inset:0;background-size:90px 90px;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+.escura .apoio{color:rgba(255,255,255,.72)}
+/* ===== ABERTURA (links da bio) — tudo com prefixo lk- para não misturar com a landing ===== */
+.lk{min-height:100vh;min-height:100svh;padding:max(28px,env(safe-area-inset-top)) 20px 44px}
+.lk-main{position:relative;z-index:1;max-width:480px;margin:0 auto}
+.lk-topo{display:flex;align-items:center;gap:16px}
+.lk-logo svg{width:46px;height:auto;display:block;flex:none;filter:drop-shadow(0 0 14px rgba(180,76,255,.6))}
+.lk-logo svg *{fill:#fff}
+.lk-eyebrow{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;background:linear-gradient(90deg,var(--ambar-t1),var(--ambar-t2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lk-h1{margin-top:8px;font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.06;font-size:clamp(22px,6.4vw,28px)}
+.lk-h1 span{background:linear-gradient(90deg,var(--ambar-t1),var(--ambar-t2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lk-links{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.lk-btn{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:22px 22px 22px 64px;font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:14px;line-height:1.15;transition:transform .15s}
+.lk-btn:active{transform:scale(.98)}
+.lk-btn small{display:block;margin-top:5px;font-family:'Space Grotesk',sans-serif;font-weight:500;text-transform:none;letter-spacing:0;font-size:13.5px;opacity:.8}
+.lk-ic{flex:none;width:44px;height:44px;border-radius:14px 14px 14px 22px;display:grid;place-items:center}
+.lk-ic svg{width:22px;height:22px}
+.lk-seta{margin-left:auto;flex:none;width:20px;height:20px}
+.lk-b1{background:linear-gradient(135deg,var(--ambar1),var(--ambar2));color:var(--ambar-escuro);box-shadow:0 10px 30px rgba(227,178,107,.25)}
+.lk-b1 .lk-ic{background:rgba(26,15,8,.12)}
+.lk-b2{background:linear-gradient(135deg,#7D35AD,#5B2084);color:#F0C98A;border:1px solid rgba(180,76,255,.7);box-shadow:0 0 22px rgba(180,76,255,.35)}
+.lk-b2 .lk-ic{background:rgba(240,201,138,.14)}
+.lk-b3{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.lk-b3 .lk-ic{background:rgba(255,255,255,.1)}
+.lk-b3 small{opacity:.7}
+.lk-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-mini .lk-btn{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:18px 10px;font-size:13px}
+.lk-sub{margin-top:28px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.76);text-align:center}
+.lk-foto{margin-top:18px;border-radius:22px 22px 22px 64px;overflow:hidden;position:relative;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.12)}
+.lk-foto img{width:100%;height:100%;object-fit:cover}
+.lk-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,6,16,.75))}
+.lk-foto small{position:absolute;left:44px;bottom:14px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.lk-dest{margin-top:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lk-dest div{padding:14px;border-radius:14px 14px 14px 30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.35}
+.lk-dest b{display:block;margin-bottom:4px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ambar-t1)}
+.lk-vagas{margin-top:26px;padding:20px;border-radius:22px 22px 22px 64px;background:linear-gradient(135deg,var(--ambar1),var(--ambar2));color:var(--ambar-escuro);transform:rotate(-1deg);text-align:center}
+.lk-vagas b{font-family:'Unbounded',sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;line-height:1.15;display:block}
+.lk-vagas span{display:block;margin-top:6px;font-size:14px;font-weight:500}
+.lk-vagas a{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.lk-rodape{margin-top:22px;text-align:center;font-size:13px;color:rgba(255,255,255,.55);line-height:1.6}
+.lk-rodape a{text-decoration:underline;text-underline-offset:3px}
+.lk-cta{margin-top:28px;justify-content:center;text-align:center;gap:12px;padding:22px 20px;font-size:15px;border-radius:22px 22px 22px 64px;
+  color:#fff;background:linear-gradient(135deg,rgba(125,53,173,.55),rgba(26,10,46,.9));border:2px solid #B44CFF;
+  text-shadow:0 0 14px rgba(180,76,255,.9);
+  box-shadow:0 0 0 1px rgba(180,76,255,.35),0 0 22px rgba(180,76,255,.75),0 0 60px rgba(180,76,255,.35),inset 0 0 22px rgba(180,76,255,.35);
+  animation:lkpulse 2.8s ease-in-out infinite}
+.lk-cta svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 6px rgba(180,76,255,.9))}
+@keyframes lkpulse{0%,100%{box-shadow:0 0 0 1px rgba(180,76,255,.35),0 0 22px rgba(180,76,255,.75),0 0 60px rgba(180,76,255,.35),inset 0 0 22px rgba(180,76,255,.35)}
+  50%{box-shadow:0 0 0 1px rgba(180,76,255,.55),0 0 32px rgba(180,76,255,.95),0 0 80px rgba(180,76,255,.5),inset 0 0 30px rgba(180,76,255,.5)}}
+@media (prefers-reduced-motion:reduce){.lk-cta{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="escura lk" id="links">
+<div class="lk-main">
+  <header class="lk-topo">
+    <a class="lk-logo" href="#links" aria-label="Lyrics"><svg viewBox="0 0 645 727" aria-hidden="true"><path d="M18 0H195A18 18 0 0 1 213 18V498A16 16 0 0 0 229 514H416A16 16 0 0 1 432 530V711A16 16 0 0 1 416 727H272C130 727 0 560 0 463V18A18 18 0 0 1 18 0Z"/><rect x="432" y="295" width="213" height="219" rx="16"/></svg></a>
+    <div>
+      <p class="lk-eyebrow">Lyrics · Hub de ensino musical</p>
+      <h1 class="lk-h1">Onde a música é <span>valorizada.</span></h1>
+    </div>
+  </header>
+
+  <nav class="lk-links" aria-label="Links principais">
+    <a class="lk-btn lk-b1" id="lnk-agendar" href="#">
+      <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+      <span>Agendar uma aula<small>Escolha o professor e o instrumento</small></span>
+      <svg class="lk-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </a>
+    <a class="lk-btn lk-b2" href="landing.html">
+      <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+      <span>Sou professor e quero conhecer<small>Estrutura, benefícios e como entrar</small></span>
+    </a>
+    <a class="lk-btn lk-b3" id="lnk-prof" href="#">
+      <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+      <span>Área dos professores<small>Entrar no sistema: agenda, alunos e plano</small></span>
+      <svg class="lk-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </a>
+    <div class="lk-mini">
+      <a class="lk-btn lk-b3" id="lnk-wpp" href="#">
+        <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12Z"/></svg></span>
+        <span>WhatsApp<small>Tire dúvidas</small></span>
+      </a>
+      <a class="lk-btn lk-b3" id="lnk-mapa" href="#">
+        <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+        <span>Como chegar<small>Ver no mapa</small></span>
+      </a>
+    </div>
+  </nav>
+
+  <p class="lk-sub">Salas completas para professores darem aula, por mês. São José dos Campos.</p>
+  <div class="lk-foto">
+    <img src="img/sala.jpg" alt="Sala de música com violão, baixo e iluminação violeta">
+    <small>A sala · Lyrics</small>
+  </div>
+
+  <div class="lk-dest" aria-label="Estrutura">
+    <div><b>Sala completa</b>TV, ar-condicionado, instrumentos e amplificadores.</div>
+    <div><b>Horário fixo</b>Sua sala, no seu horário, todo mês.</div>
+    <div><b>Ambiente isolado</b>Sem interferência de fora.</div>
+    <div><b>Grade online</b>Reserva em poucos toques.</div>
+  </div>
+
+  <aside class="lk-vagas">
+    <b>10 vagas de lançamento</b>
+    <span>Condição especial para os primeiros professores.</span>
+    <a href="landing.html#oferta">Ver a condição</a>
+  </aside>
+
+  <a class="lk-btn lk-cta" href="landing.html">Saiba mais sobre a Lyrics
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+  </a>
+  <p class="lk-rodape"><a id="lnk-ig" href="#">@ensino.lyrics</a></p>
+</div>
+</section>
+
+<script>
+/* ====== LINKS DO SISTEMA (troque só aqui) ====== */
+var CONFIG = {
+  APP_URL:   'https://applyrics.pages.dev',      // endereço do SISTEMA (sem barra no final)
+  WHATSAPP:  '5512982088687',
+  MSG_WPP:   'Olá! Vim pelo Instagram da Lyrics e gostaria de mais informações.',
+  MAPA:      'https://www.google.com/maps/search/?api=1&query=Av.+Cassiop%C3%A9ia+118+Jardim+Sat%C3%A9lite+S%C3%A3o+Jos%C3%A9+dos+Campos+SP',
+  INSTAGRAM: 'https://www.instagram.com/ensino.lyrics/'
+};
+var LINKS = {
+  'lnk-agendar': CONFIG.APP_URL + '/aulas',
+  'lnk-prof':    CONFIG.APP_URL + '/login',
+  'lnk-wpp':     'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(CONFIG.MSG_WPP),
+  'lnk-mapa':    CONFIG.MAPA,
+  'lnk-ig':      CONFIG.INSTAGRAM
+};
+Object.keys(LINKS).forEach(function(id){var a=document.getElementById(id);a.href=LINKS[id];a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
