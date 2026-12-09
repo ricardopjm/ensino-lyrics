@@ -11,3 +11,5 @@ Ao final de cada sessão que alterou algo nesta pasta, fazer commit e push:
 
 Material gerado (flyers, posts, vídeos) não entra no repositório, a não ser que o dono peça.
 Não liberar pastas novas no `.gitignore` sem o dono pedir.
+
+Esta pasta guarda só o que é do Claude. Artes novas são salvas em `/Volumes/HD-PJM/LIRYCS/`.
