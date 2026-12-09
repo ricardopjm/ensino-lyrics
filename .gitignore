@@ -1,66 +1,31 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Só entra o que está liberado abaixo. Todo o resto (artes, flyers, prospecção) fica fora.
+/*
+!/.gitignore
+!/CLAUDE.md
+!/README.md
+!/LICENSE
+!/sistema/
+!/site/
 
-# dependencies
-node_modules/
-
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
+# sistema
+._*
 .DS_Store
-*.pem
+__pycache__/
 
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-# generated native folders
-/ios
-/android
-
-# --- Lyrics Hub: nunca publicar ---
+# segredos: nunca enviar
 .env
 .env.*
 !.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+
+# dependências, caches e pacotes
+node_modules/
+.wrangler/
+.expo/
 *.zip
-.claude/
-supabase/.temp/
-dist-demo/
 
-# --- arquivos de sistema e de trabalho ---
-._*
-.DS_Store
-dist-novo/
-dist-*/
-
-# referências visuais e marca (não publicar)
-assets/14f2bbbd2b7a94d06acf8ca2dcda08e2.jpg
-assets/galeria-de-designs-de-interface-para-aplicativos-16.png
-assets/gerenciamento-domestico-inteligente_23-2148609717.avif
-assets/Marca*.pdf
-
-# scripts de operação com dados pessoais
-supabase/*zerar*.sql
-supabase/*conferir*.sql
+# uso único no banco
+sistema/supabase/avulso-*.sql

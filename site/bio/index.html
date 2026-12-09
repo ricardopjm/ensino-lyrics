@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lyrics | Salas para professores de música</title>
-<meta name="description" content="Onde a música é valorizada. Salas completas para professores darem aula, por mês. São José dos Campos.">
+<title>Ensino Lyrics | Sala para professores de música em São José dos Campos</title>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="description" content="Ensino Lyrics: onde a música é valorizada. Sala completa para aulas de música, ensaios, estudo e gravação de conteúdo, em São José dos Campos.">
 <meta name="theme-color" content="#090610">
-<link rel="canonical" href="https://ensinolyrics.com.br/bio">
-<meta property="og:title" content="Lyrics | Salas para professores de música">
+<link rel="canonical" href="https://www.ensinolyrics.com.br/bio/">
+<meta property="og:title" content="Ensino Lyrics | Sala para professores de música">
 <meta property="og:description" content="Agende sua aula, acesse a área dos professores ou saiba mais sobre a Lyrics.">
-<meta property="og:url" content="https://ensinolyrics.com.br/bio">
-<meta property="og:image" content="https://ensinolyrics.com.br/img/sala.jpg">
+<meta property="og:url" content="https://www.ensinolyrics.com.br/bio/">
+<meta property="og:image" content="https://www.ensinolyrics.com.br/img/sala.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
@@ -53,6 +54,8 @@ section{position:relative;overflow:hidden}
 .lk-b3{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
 .lk-b3 .lk-ic{background:rgba(255,255,255,.1)}
 .lk-b3 small{opacity:.7}
+.lk-soon{opacity:.62;cursor:default;pointer-events:none}
+.lk-tag{margin-left:auto;flex:none;font-family:'Space Grotesk',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid rgba(227,178,107,.6);color:#F5D9A5}
 .lk-mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lk-mini .lk-btn{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:18px 10px;font-size:13px}
 .lk-sub{margin-top:28px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.76);text-align:center}
@@ -107,6 +110,11 @@ section{position:relative;overflow:hidden}
       <span>Área dos professores<small>Entrar no sistema: agenda, alunos e plano</small></span>
       <svg class="lk-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
     </a>
+    <div class="lk-btn lk-b3 lk-soon" aria-disabled="true">
+      <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
+      <span>Assistir Aula<small>Ao vivo, no horário do aluno</small></span>
+      <span class="lk-tag">Em breve</span>
+    </div>
     <div class="lk-mini">
       <a class="lk-btn lk-b3" id="lnk-wpp" href="#">
         <span class="lk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12Z"/></svg></span>
@@ -119,7 +127,7 @@ section{position:relative;overflow:hidden}
     </div>
   </nav>
 
-  <p class="lk-sub">Salas completas para professores darem aula, por mês. São José dos Campos.</p>
+  <p class="lk-sub">Sala completa para aulas de música. Também por hora, para ensaios, estudo e gravação de conteúdo.</p>
   <div class="lk-foto">
     <img src="/img/sala.jpg" alt="Sala de música com violão, baixo e iluminação violeta">
     <small>A sala · Lyrics</small>
@@ -163,5 +171,6 @@ var LINKS = {
 };
 Object.keys(LINKS).forEach(function(id){var a=document.getElementById(id);a.href=LINKS[id];a.target='_blank';a.rel='noopener'});
 </script>
+<script src="/pixel.js" defer></script>
 </body>
 </html>
