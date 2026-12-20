@@ -160,7 +160,7 @@ export default function Cadastro() {
               Acesso liberado após o pagamento.
             </Text>
           </View>
-          <Button text={busy ? 'Enviando…' : 'Confirmar e pagar por Pix'} onPress={submit} disabled={busy} />
+          <Button text={busy ? 'Enviando…' : 'Contratar'} onPress={submit} disabled={busy} />
         </>
       )}
     </ScrollView>

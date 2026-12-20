@@ -420,7 +420,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
           ) : picked.size > 0 ? (
             <Button
               kind="amber"
-              text={!user ? 'Criar conta e fechar plano' : busy ? 'Fechando…' : isAdmin ? `Reservar · plano de ${PLAN_WEEKS} semanas` : 'Fechar e pagar por Pix'}
+              text={!user ? 'Criar conta e fechar plano' : busy ? 'Fechando…' : isAdmin ? `Reservar · plano de ${PLAN_WEEKS} semanas` : 'Contratar'}
               onPress={confirm} disabled={busy} />
           ) : null}
         </ScrollView>

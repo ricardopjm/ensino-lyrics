@@ -174,7 +174,7 @@ export default function Renovar() {
                 </View>
               ) : null}
 
-              <Button text={busy ? 'Confirmando…' : 'Confirmar e pagar por Pix'} kind="amber" onPress={confirm} disabled={busy} />
+              <Button text={busy ? 'Confirmando…' : 'Contratar'} kind="amber" onPress={confirm} disabled={busy} />
             </>
           ) : null}
         </>

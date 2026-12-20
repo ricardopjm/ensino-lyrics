@@ -46,8 +46,9 @@ export default function PixPay({ cents, onPaid }: { cents: number; onPaid: () =>
       <View style={{ backgroundColor: '#fff', padding: 8, borderRadius: 14 }}><Qr text={code} /></View>
       <View style={{ alignSelf: 'stretch', marginHorizontal: -24 }}>
         <Button text={copied ? 'Código copiado' : 'Copiar código Pix'} kind="line" onPress={() => { copy(code); setCopied(true); }} />
-        <Button text="Já paguei" kind="amber" onPress={onPaid} />
+        <Button text="Pagamento efetuado" kind="amber" onPress={onPaid} />
       </View>
+      <Text style={{ fontFamily: f.regular, fontSize: 13, color: c.muted }}>Cartão: só pessoalmente, na Lyrics.</Text>
     </View>
   );
 }
