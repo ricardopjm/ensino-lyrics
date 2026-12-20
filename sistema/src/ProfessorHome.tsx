@@ -157,7 +157,7 @@ export default function ProfessorHome() {
       ) : null}
 
       {promo && (promo.remaining > 0 || active) ? (
-        <Pill tone="ok" text={promo.remaining > 0 ? `Cupom ${promo.code} · ${promo.remaining} ${promo.remaining === 1 ? 'renovação' : 'renovações'} com ${brl(promo.cap_cents)}` : `Cupom ${promo.code} · último plano`} />
+        <Pill tone="ok" text={promo.remaining > 0 ? `Cupom ${promo.code} · ${promo.remaining} ${promo.remaining === 1 ? 'renovação' : 'renovações'}` : `Cupom ${promo.code} · último plano`} />
       ) : null}
     </>
   );
