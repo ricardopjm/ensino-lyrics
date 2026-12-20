@@ -8,7 +8,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import Banner from '../src/Banner';
 import { DEMO } from '../src/lib/supabase';
 import { AuthProvider, useAuth } from '../src/lib/auth';
 import { c, f } from '../src/theme';
@@ -50,6 +51,12 @@ function Guard() {
   );
 }
 
+// O banner já ocupa a área do topo (barra de status): as telas abaixo dele não repetem esse espaço.
+function NoTopInset({ children }: { children: React.ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return <SafeAreaInsetsContext.Provider value={{ ...insets, top: 0 }}>{children}</SafeAreaInsetsContext.Provider>;
+}
+
 // Etiqueta discreta para deixar claro que é a versão de demonstração (dados fictícios, nada é salvo).
 function DemoBadge() {
   const insets = useSafeAreaInsets();
@@ -79,7 +86,10 @@ export default function Root() {
     <SafeAreaProvider>
       <AuthProvider>
         <StatusBar style="light" />
-        <Guard />
+        <View style={{ flex: 1, backgroundColor: c.bg }}>
+          <Banner />
+          <View style={{ flex: 1 }}><NoTopInset><Guard /></NoTopInset></View>
+        </View>
         <DemoBadge />
       </AuthProvider>
     </SafeAreaProvider>
