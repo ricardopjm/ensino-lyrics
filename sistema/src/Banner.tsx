@@ -76,8 +76,8 @@ export default function Banner() {
       {web ? h('style', { key: 'st' }, '@keyframes lyBnrIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}') : null}
       {web && !still ? <>{prev !== null ? video(prev, false) : null}{video(i, prev !== null)}</> : null}
       {web ? h('div', { style: { position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(9,6,16,.9) 0%, rgba(50,18,86,.6) 60%, rgba(9,6,16,.3) 100%)' } }) : null}
-      {web ? h('div', { style: { position: 'absolute', left: 0, right: 0, top: 0, height: top + 28, background: 'linear-gradient(180deg, rgba(9,6,16,.78) 0%, rgba(9,6,16,0) 100%)' } }) : null}
-      <View style={{ paddingTop: top + 10, paddingBottom: 12, paddingHorizontal: 18, minHeight: top + 80, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      {web ? h('div', { style: { position: 'absolute', left: 0, right: 0, top: 0, height: top + 44, background: 'linear-gradient(180deg, rgba(9,6,16,.78) 0%, rgba(9,6,16,0) 100%)' } }) : null}
+      <View style={{ paddingTop: top + 10, paddingBottom: 12, paddingHorizontal: 18, minHeight: top + 112, flexDirection: 'row', alignItems: 'flex-end', gap: 14 }}>
         <LogoL size={32} />
         <View style={{ flex: 1 }}>
           <Animated.Text numberOfLines={2} style={{ opacity: a1, transform: [{ translateY: y1 }], fontFamily: f.title, fontSize: 14, lineHeight: 19, color: c.text, textShadowColor: 'rgba(0,0,0,.9)', textShadowRadius: 8 }}>
