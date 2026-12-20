@@ -26,8 +26,8 @@
       "bundler": "metro",
       "name": "Lyrics",
       "shortName": "Lyrics",
-      "themeColor": "#FDFCFE",
-      "backgroundColor": "#FDFCFE"
+      "themeColor": "#090610",
+      "backgroundColor": "#090610"
     },
     "plugins": [
       "expo-router",
@@ -48,6 +48,6 @@
       ]
     ],
     "scheme": "lyricshub",
-    "backgroundColor": "#FDFCFE"
+    "backgroundColor": "#090610"
   }
 }
