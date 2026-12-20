@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Linking, ScrollView, Text, View } from 'react-native';
+import { Linking, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { STUDIO } from '../../src/config';
 import { useAuth } from '../../src/lib/auth';
@@ -42,6 +42,17 @@ function Vitrine() {
     setBusy(false);
   };
 
+  // Link direto para o formulário deste professor (sem passar pela lista).
+  const copyLink = async () => {
+    if (!user) return;
+    const base = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.origin : 'https://applyrics.pages.dev';
+    const link = `${base}/aulas?p=${user.id}`;
+    try {
+      if (Platform.OS === 'web' && navigator.clipboard) await navigator.clipboard.writeText(link);
+      notify('Link copiado', link);
+    } catch { notify('Seu link', link); }
+  };
+
   return (
     <View style={[s.group, { padding: 18 }]}>
       <Text style={[label, { marginBottom: 8 }]}>Instrumentos</Text>
@@ -53,6 +64,7 @@ function Vitrine() {
       <Choice text={listed ? 'Aparecer na lista: sim' : 'Aparecer na lista: não'} on={listed} onPress={() => setListed(!listed)} />
       <View style={{ marginHorizontal: -24, marginTop: 8 }}>
         <Button text={busy ? 'Salvando…' : 'Salvar vitrine'} onPress={save} disabled={busy} />
+        {listed && instruments.length ? <Button text="Copiar meu link para divulgar" kind="line" onPress={copyLink} /> : null}
       </View>
     </View>
   );

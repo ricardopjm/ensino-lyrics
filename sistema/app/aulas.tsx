@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,12 +10,15 @@ import { Button, Choice, Field, LogoL, s } from '../src/ui';
 // o professor recebe o pedido no app dele e chama o aluno. O WhatsApp do professor nunca aparece aqui.
 export default function Aulas() {
   const router = useRouter();
+  const { p } = useLocalSearchParams<{ p?: string }>(); // link direto de um professor: /aulas?p=<id>
   const insets = useSafeAreaInsets();
   const [teachers, setTeachers] = useState<PublicTeacher[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [filter, setFilter] = useState<string | null>(null);
   const [open, setOpen] = useState<PublicTeacher | null>(null);
   const [done, setDone] = useState<string | null>(null); // nome do professor, depois de enviar
+  const [direct, setDirect] = useState(false); // chegou por link direto: não mostra a lista
+  const [directMiss, setDirectMiss] = useState(false);
 
   const [name, setName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -30,6 +33,11 @@ export default function Aulas() {
     catch { setTeachers([]); setLoadError('Não foi possível carregar a lista agora. Tente de novo em instantes.'); }
   }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!p || teachers === null || direct || directMiss) return;
+    const t = teachers.find((x) => x.id === String(p));
+    if (t) { setDirect(true); setOpen(t); setInstrument(t.instruments[0] ?? ''); } else setDirectMiss(true);
+  }, [p, teachers, direct, directMiss]);
 
   const instruments = Array.from(new Set((teachers ?? []).flatMap((t) => t.instruments))).sort();
   const shown = (teachers ?? []).filter((t) => !filter || t.instruments.includes(filter));
@@ -44,7 +52,7 @@ export default function Aulas() {
     setError(''); setBusy(true);
     try {
       await requestLesson({ teacherId: open.id, name, whatsapp, instrument, message });
-      setDone(open.name); setOpen(null); setMessage('');
+      setDone(open.name); setOpen(null); setMessage(''); setDirect(false); setDirectMiss(true);
     } catch (e: any) { setError(e.message ?? 'Não foi possível enviar. Tente novamente.'); }
     setBusy(false);
   };
@@ -58,12 +66,20 @@ export default function Aulas() {
           <Text onPress={() => router.canGoBack() ? router.back() : router.replace('/login')} style={[label, { color: c.amber }]}>← Voltar</Text>
         </View>
         <Text style={label}>Agendar uma aula</Text>
-        <Text style={{ fontFamily: f.title, fontSize: 26, color: c.text, lineHeight: 34 }}>
-          Escolha seu <Text style={{ color: c.amber }}>professor.</Text>
-        </Text>
-        <Text style={[s.body, { marginTop: 6 }]}>
-          Escolha um professor e deixe seu WhatsApp. Ele chama você para combinar.
-        </Text>
+        {direct ? (
+          <Text style={{ fontFamily: f.title, fontSize: 26, color: c.text, lineHeight: 34 }}>
+            Peça sua <Text style={{ color: c.amber }}>aula.</Text>
+          </Text>
+        ) : (
+          <>
+            <Text style={{ fontFamily: f.title, fontSize: 26, color: c.text, lineHeight: 34 }}>
+              Escolha seu <Text style={{ color: c.amber }}>professor.</Text>
+            </Text>
+            <Text style={[s.body, { marginTop: 6 }]}>
+              Escolha um professor e deixe seu WhatsApp. Ele chama você para combinar.
+            </Text>
+          </>
+        )}
       </View>
 
       {done ? (
@@ -102,10 +118,10 @@ export default function Aulas() {
           </Text>
           <View style={{ marginHorizontal: -24, marginTop: 8 }}>
             <Button text={busy ? 'Enviando…' : 'Enviar pedido'} onPress={send} disabled={busy || !name.trim() || !whatsapp.trim()} />
-            <Button text="Escolher outro professor" kind="line" onPress={() => setOpen(null)} />
+            {direct ? null : <Button text="Escolher outro professor" kind="line" onPress={() => setOpen(null)} />}
           </View>
         </View>
-      ) : teachers === null ? (
+      ) : teachers === null || (p && !direct && !directMiss) ? (
         <ActivityIndicator color={c.amber} style={{ marginTop: 40 }} />
       ) : (
         <>
