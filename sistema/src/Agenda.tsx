@@ -3,13 +3,13 @@ import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { addDaysISO, avulsoMoveLimit, canMoveLesson, endOf, fmtBR, isClosed, nextRecess, todayISO } from './config';
 import { useLive } from './live';
-import Atalhos from './Atalhos';
+import Pendencias from './Pendencias';
 import MovePicker from './MovePicker';
 import { useAuth } from './lib/auth';
-import { Avulso, LessonMove, Slot, WEEKDAYS, brl, deleteAvulso, listAvulsos, listMoves, listOrders, listSlots, moveAvulso } from './lib/data';
+import { Avulso, LessonMove, Slot, WEEKDAYS, brl, deleteAvulso, listAvulsos, listMoves, listSlots, moveAvulso } from './lib/data';
 import { confirmAction, notify } from './notify';
 import { c, f, lCurve } from './theme';
-import { Button, Chevron, Chip, Group, LinkText, ListRow, Section, s } from './ui';
+import { Chevron, Chip, Fab, Group, LinkText, ListRow, Section, s } from './ui';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const dm = (iso: string) => fmtBR(iso).slice(0, 5);
@@ -25,7 +25,6 @@ export default function Agenda() {
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [avulsos, setAvulsos] = useState<Avulso[]>([]);
   const [moves, setMoves] = useState<LessonMove[]>([]);
-  const [waiting, setWaiting] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [movingAv, setMovingAv] = useState<string | null>(null); // reserva avulsa com o seletor de nova data aberto
 
@@ -34,7 +33,6 @@ export default function Agenda() {
     listSlots(user).then(setSlots).catch((e) => notify('Agenda', e.message));
     listMoves(user).then(setMoves).catch(() => {});
     listAvulsos().then(setAvulsos).catch(() => {});
-    listOrders().then((o) => setWaiting(o.length)).catch(() => {});
   }, [user]);
   useLive(load);
 
@@ -90,24 +88,14 @@ export default function Agenda() {
     </View>
   );
 
-  const reportDay = new Date().getDate() >= 28;
-
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingTop: 16, paddingBottom: 40, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
-      <Atalhos />
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 110, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
+      <Pendencias />
       {recess.soon ? (
         <Text style={[s.muted, { paddingHorizontal: 28, marginTop: -6, marginBottom: 14, color: c.warn }]}>
           Recesso: {dm(recess.start)} a {dm(recess.end)}. As aulas desses dias passam para janeiro.
         </Text>
-      ) : null}
-
-      {waiting > 0 || reportDay ? (
-        <View style={{ marginBottom: 16 }}>
-          <Group tone="amber">
-            {waiting > 0 ? <ListRow title={plural(waiting, 'pedido para confirmar', 'pedidos para confirmar')} tone="amber" right={<Chevron />} onPress={() => router.push('/financeiro')} /> : null}
-            {reportDay ? <ListRow title="Fechar o mês" tone="amber" right={<Chevron />} onPress={() => router.push('/relatorio-mensal')} /> : null}
-          </Group>
-        </View>
       ) : null}
 
       <View style={{ flexDirection: 'row', gap: 6, paddingHorizontal: 24, marginBottom: 20 }}>
@@ -142,7 +130,8 @@ export default function Agenda() {
         </Section>
       ) : null}
 
-      <Button text="Reservar horário" kind="amber" onPress={() => router.push('/reservar')} />
     </ScrollView>
+    <Fab text="Reservar horário" onPress={() => router.push('/reservar')} />
+    </View>
   );
 }

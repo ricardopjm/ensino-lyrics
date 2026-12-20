@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import { c, f, label, lCurve } from './theme';
 
 export function LogoL({ size = 28, color = c.text }: { size?: number; color?: string }) {
@@ -11,6 +11,55 @@ export function LogoL({ size = 28, color = c.text }: { size?: number; color?: st
       <Path fill={color} d="M18 0H195A18 18 0 0 1 213 18V498A16 16 0 0 0 229 514H416A16 16 0 0 1 432 530V711A16 16 0 0 1 416 727H272C130 727 0 560 0 463V18A18 18 0 0 1 18 0Z" />
       <Rect x="432" y="295" width="213" height="219" rx="16" fill={color} />
     </Svg>
+  );
+}
+
+// Ícones simples (traço fino) da barra de baixo e dos botões. Herdam a cor que for passada.
+export type IconName = 'agenda' | 'pessoas' | 'dinheiro' | 'mais' | 'alunos' | 'plus';
+export function Icon({ name, size = 24, color = c.text }: { name: IconName; size?: number; color?: string }) {
+  const p = { stroke: color, strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      {name === 'agenda' ? <>
+        <Rect x="3.5" y="5" width="17" height="15.5" rx="3.5" {...p} />
+        <Line x1="3.5" y1="10" x2="20.5" y2="10" {...p} />
+        <Line x1="8" y1="3" x2="8" y2="6.6" {...p} />
+        <Line x1="16" y1="3" x2="16" y2="6.6" {...p} />
+      </> : null}
+      {name === 'pessoas' || name === 'alunos' ? <>
+        <Circle cx="9" cy="8.2" r="3.2" {...p} />
+        <Path d="M3.2 19.8c0-3.2 2.6-5.4 5.8-5.4s5.8 2.2 5.8 5.4" {...p} />
+        <Circle cx="17" cy="9.2" r="2.4" {...p} />
+        <Path d="M17 14.3c2.3.2 3.9 1.8 3.9 4.2" {...p} />
+      </> : null}
+      {name === 'dinheiro' ? <>
+        <Circle cx="12" cy="12" r="8.6" {...p} />
+        <Path d="M14.6 9.4c-.4-.9-1.4-1.5-2.6-1.5-1.4 0-2.5.8-2.5 1.9 0 2.7 5.1 1.4 5.1 4.1 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.5" {...p} />
+        <Line x1="12" y1="6" x2="12" y2="7.9" {...p} />
+        <Line x1="12" y1="16.2" x2="12" y2="18" {...p} />
+      </> : null}
+      {name === 'mais' ? <>
+        <Circle cx="5.5" cy="12" r="1.7" fill={color} />
+        <Circle cx="12" cy="12" r="1.7" fill={color} />
+        <Circle cx="18.5" cy="12" r="1.7" fill={color} />
+      </> : null}
+      {name === 'plus' ? <>
+        <Line x1="12" y1="5" x2="12" y2="19" {...p} />
+        <Line x1="5" y1="12" x2="19" y2="12" {...p} />
+      </> : null}
+    </Svg>
+  );
+}
+
+// Botão redondo-flutuante com texto, fixo acima da barra de baixo (ação principal da tela).
+export function Fab({ text, onPress }: { text: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button"
+      style={[{ position: 'absolute', right: 20, bottom: 16, flexDirection: 'row', alignItems: 'center', gap: 8, height: 52, paddingHorizontal: 20,
+        backgroundColor: c.amber, shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 6 }, lCurve(18, 30)]}>
+      <Icon name="plus" size={20} color={c.onAmber} />
+      <Text style={{ fontFamily: f.bold, fontSize: 16, color: c.onAmber }}>{text}</Text>
+    </Pressable>
   );
 }
 

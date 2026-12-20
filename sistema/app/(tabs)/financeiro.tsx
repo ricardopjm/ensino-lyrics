@@ -1,4 +1,4 @@
-import { Redirect, useFocusEffect } from 'expo-router';
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { CASH_GOAL_CENTS } from '../../src/config';
@@ -9,7 +9,7 @@ import {
 } from '../../src/lib/data';
 import { confirmAction, notify } from '../../src/notify';
 import { c, f, label } from '../../src/theme';
-import { Button, Chip, Field, Group, LinkText, ListRow, Section, TopTabs, s } from '../../src/ui';
+import { Button, Chevron, Chip, Field, Group, LinkText, ListRow, Section, TopTabs, s } from '../../src/ui';
 
 const KIND: Record<LedgerKind, { text: string; tone: 'ok' | 'warn' | 'bad' | 'violet'; sign: string }> = {
   aluno_caixa: { text: 'Entrada · caixa', tone: 'warn', sign: '+' },
@@ -24,6 +24,7 @@ const toCents = (txt: string) => Math.round(parseFloat(txt.replace(',', '.')) * 
 // Apenas administradores. Tudo sobre dinheiro numa tela só: caixa, pedidos, o que falta receber e o extrato.
 export default function Financeiro() {
   const { user, ready } = useAuth();
+  const router = useRouter();
   const [list, setList] = useState<Charge[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [choosing, setChoosing] = useState<string | null>(null);
@@ -141,7 +142,7 @@ export default function Financeiro() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ paddingTop: 16, paddingBottom: 48, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
+      contentContainerStyle={{ paddingTop: 8, paddingBottom: 48, maxWidth: 900, width: '100%', alignSelf: 'center' }}>
       {orders.length > 0 ? (
         <Section title={`Aguardando confirmação · ${orders.length}`}>
           {orders.map((o) => (
@@ -301,6 +302,13 @@ export default function Financeiro() {
           </Group>
         </Section>
       ) : null}
+
+      <Section title="Mais do dinheiro">
+        <Group>
+          <ListRow title="Cupons de desconto" right={<Chevron />} onPress={() => router.push('/cupons')} />
+          <ListRow title="Relatório mensal em PDF" right={<Chevron />} onPress={() => router.push('/relatorio-mensal')} />
+        </Group>
+      </Section>
     </ScrollView>
   );
 }
