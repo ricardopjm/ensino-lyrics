@@ -63,6 +63,17 @@ export function Fab({ text, onPress }: { text: string; onPress: () => void }) {
   );
 }
 
+// Aviso de uma linha só, no lugar de parágrafos: bolinha colorida + frase curta.
+export function Pill({ text, tone = 'muted' }: { text: string; tone?: 'muted' | 'warn' | 'ok' }) {
+  const col = tone === 'warn' ? c.warn : tone === 'ok' ? c.ok : c.muted;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 24, marginBottom: 14 }}>
+      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: col }} />
+      <Text style={{ fontFamily: f.regular, fontSize: 14, color: col }}>{text}</Text>
+    </View>
+  );
+}
+
 // Título da tela: frase curta, palavra-chave em âmbar.
 export function Header({ eyebrow, title, em, right }: { eyebrow: string; title: string; em?: string; right?: React.ReactNode }) {
   return (
