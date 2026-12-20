@@ -348,12 +348,14 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
             <Text style={[s.body, { paddingHorizontal: 24, marginBottom: 6, color: c.ok }]}>
               {done.internal
                 ? (done.charged_cents > 0 ? `Horários reservados para você. Cobrança registrada: ${brl(done.charged_cents)}.` : 'Horários reservados para você, sem cobrança.')
-                : `Horários fechados${teacher ? ` para ${teacher.name}` : ''}. ${isAdmin ? 'Total' : 'Agora você tem'} ${done.count} por semana. Horários novos: ${brl(done.total_cents)} por ${PLAN_WEEKS} semanas.${done.charged_cents > 0 ? ` Cobrança gerada: ${brl(done.charged_cents)}${done.coupon_code ? ` (cupom ${done.coupon_code}, − ${brl(done.discount_cents ?? 0)})` : ''}.` : ' Nenhuma cobrança gerada.'} ${isAdmin ? `As ${PLAN_WEEKS} semanas destes horários já estão valendo.` : `As ${PLAN_WEEKS} semanas destes horários começam a contar quando a Lyrics confirmar o pagamento.`}`}
+                : isAdmin
+                  ? `Horários fechados${teacher ? ` para ${teacher.name}` : ''}. Total ${done.count} por semana.${done.charged_cents > 0 ? ` Cobrança gerada: ${brl(done.charged_cents)}${done.coupon_code ? ` (cupom ${done.coupon_code})` : ''}.` : ' Nenhuma cobrança gerada.'} As ${PLAN_WEEKS} semanas já estão valendo.`
+                  : done.charged_cents > 0 ? 'Pague por Pix para confirmar.' : 'Horários contratados.'}
             </Text>
           ) : null}
           {done && orderText && done.charged_cents > 0 ? (
             <View style={{ paddingHorizontal: 24, paddingBottom: 8 }}>
-              <PixPay cents={done.charged_cents} onPaid={() => openWhatsApp(orderText).catch((e) => notify('WhatsApp', e.message))} />
+              <PixPay compact cents={done.charged_cents} onPaid={() => openWhatsApp(orderText).catch((e) => notify('WhatsApp', e.message))} />
             </View>
           ) : null}
           {error ? <Text style={[s.body, { paddingHorizontal: 24, color: c.bad }]}>{error}</Text> : null}
