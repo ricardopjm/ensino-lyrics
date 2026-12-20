@@ -68,20 +68,22 @@ export default function Banner() {
     style: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', animation: fade ? 'lyBnrIn 900ms ease-out both' : undefined },
   });
 
+  // O vídeo ocupa o banner inteiro, inclusive a faixa sob a barra de status do celular (o "fog" do navegador fica por cima
+  // do vídeo, como parte do visual). O texto fica abaixo dessa faixa, com respiro, sobre um degradê escuro mais firme.
+  const top = insets.top;
   return (
-    <View accessibilityRole="header" style={{ backgroundColor: c.bgDeep, paddingTop: insets.top, borderBottomWidth: 1, borderBottomColor: c.line }}>
-      <View style={{ height: 64, overflow: 'hidden', justifyContent: 'center' }}>
-        {web ? h('style', { key: 'st' }, '@keyframes lyBnrIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}') : null}
-        {web && !still ? <>{prev !== null ? video(prev, false) : null}{video(i, prev !== null)}</> : null}
-        {web ? h('div', { style: { position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(9,6,16,.84) 0%, rgba(58,20,96,.45) 58%, rgba(9,6,16,.12) 100%)' } }) : null}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 18 }}>
-          <LogoL size={30} />
-          <View style={{ flex: 1 }}>
-            <Animated.Text numberOfLines={2} style={{ opacity: a1, transform: [{ translateY: y1 }], fontFamily: f.title, fontSize: 13, lineHeight: 17, color: c.text, textShadowColor: 'rgba(0,0,0,.7)', textShadowRadius: 6 }}>
-              {s.before}<Text style={{ color: c.amber }}>{s.key}</Text>{s.after}
-            </Animated.Text>
-            <Animated.Text numberOfLines={1} style={{ opacity: a2, fontFamily: f.regular, fontSize: 12, color: c.lilac, marginTop: 2, textShadowColor: 'rgba(0,0,0,.7)', textShadowRadius: 6 }}>{s.sub}</Animated.Text>
-          </View>
+    <View accessibilityRole="header" style={{ backgroundColor: c.bgDeep, borderBottomWidth: 1, borderBottomColor: c.line, overflow: 'hidden' }}>
+      {web ? h('style', { key: 'st' }, '@keyframes lyBnrIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}') : null}
+      {web && !still ? <>{prev !== null ? video(prev, false) : null}{video(i, prev !== null)}</> : null}
+      {web ? h('div', { style: { position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(9,6,16,.9) 0%, rgba(50,18,86,.6) 60%, rgba(9,6,16,.3) 100%)' } }) : null}
+      {web ? h('div', { style: { position: 'absolute', left: 0, right: 0, top: 0, height: top + 28, background: 'linear-gradient(180deg, rgba(9,6,16,.78) 0%, rgba(9,6,16,0) 100%)' } }) : null}
+      <View style={{ paddingTop: top + 10, paddingBottom: 12, paddingHorizontal: 18, minHeight: top + 80, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <LogoL size={32} />
+        <View style={{ flex: 1 }}>
+          <Animated.Text numberOfLines={2} style={{ opacity: a1, transform: [{ translateY: y1 }], fontFamily: f.title, fontSize: 14, lineHeight: 19, color: c.text, textShadowColor: 'rgba(0,0,0,.9)', textShadowRadius: 8 }}>
+            {s.before}<Text style={{ color: c.amber }}>{s.key}</Text>{s.after}
+          </Animated.Text>
+          <Animated.Text numberOfLines={1} style={{ opacity: a2, fontFamily: f.regular, fontSize: 12.5, color: '#E6DCF2', marginTop: 3, textShadowColor: 'rgba(0,0,0,.9)', textShadowRadius: 8 }}>{s.sub}</Animated.Text>
         </View>
       </View>
     </View>
