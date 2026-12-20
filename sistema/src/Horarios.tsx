@@ -12,6 +12,7 @@ import { notify } from './notify';
 import { c, f, label, lCurve } from './theme';
 import { Button, Card, Choice, Field, Header, s } from './ui';
 import { buildOrderMessage, openWhatsApp } from './whatsapp';
+import PixPay from './PixPay';
 
 const key = (room: string, weekday: number, start: string) => `${room}|${weekday}|${start}`;
 
@@ -180,7 +181,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
       const res = await bookSlots(user, picks, isAdmin ? { internal, teacher, amountCents, note } : { coupon: couponQuote?.coupon_code ?? undefined });
       setDone(res); setDoneMsg('');
       setManual(''); setNote(''); removeCoupon();
-      // Professor: monta o pedido e abre o WhatsApp da Lyrics. O Pix é combinado por lá.
+      // Professor: monta o pedido e mostra o Pix para pagar.
       if (!isAdmin) {
         const text = buildOrderMessage({
           name: user.name, kind: 'novo',
@@ -189,7 +190,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
           discountCents: res.discount_cents ?? 0, couponCode: res.coupon_code, totalCents: res.charged_cents,
         });
         setOrderText(text);
-        try { await openWhatsApp(text); } catch (e: any) { notify('WhatsApp', e.message); }
+        if (res.charged_cents <= 0) { try { await openWhatsApp(text); } catch (e: any) { notify('WhatsApp', e.message); } }
       }
       setPicked(new Set());
       await load();
@@ -350,9 +351,10 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
                 : `Horários fechados${teacher ? ` para ${teacher.name}` : ''}. ${isAdmin ? 'Total' : 'Agora você tem'} ${done.count} por semana. Horários novos: ${brl(done.total_cents)} por ${PLAN_WEEKS} semanas.${done.charged_cents > 0 ? ` Cobrança gerada: ${brl(done.charged_cents)}${done.coupon_code ? ` (cupom ${done.coupon_code}, − ${brl(done.discount_cents ?? 0)})` : ''}.` : ' Nenhuma cobrança gerada.'} ${isAdmin ? `As ${PLAN_WEEKS} semanas destes horários já estão valendo.` : `As ${PLAN_WEEKS} semanas destes horários começam a contar quando a Lyrics confirmar o pagamento.`}`}
             </Text>
           ) : null}
-          {done && orderText ? (
-            <Button text="Enviar pedido pelo WhatsApp" kind="line"
-              onPress={() => openWhatsApp(orderText).catch((e) => notify('WhatsApp', e.message))} />
+          {done && orderText && done.charged_cents > 0 ? (
+            <View style={{ paddingHorizontal: 24, paddingBottom: 8 }}>
+              <PixPay cents={done.charged_cents} onPaid={() => openWhatsApp(orderText).catch((e) => notify('WhatsApp', e.message))} />
+            </View>
           ) : null}
           {error ? <Text style={[s.body, { paddingHorizontal: 24, color: c.bad }]}>{error}</Text> : null}
 
@@ -418,7 +420,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
           ) : picked.size > 0 ? (
             <Button
               kind="amber"
-              text={!user ? 'Criar conta e fechar plano' : busy ? 'Fechando…' : isAdmin ? `Reservar · plano de ${PLAN_WEEKS} semanas` : 'Fechar e enviar pelo WhatsApp'}
+              text={!user ? 'Criar conta e fechar plano' : busy ? 'Fechando…' : isAdmin ? `Reservar · plano de ${PLAN_WEEKS} semanas` : 'Fechar e pagar por Pix'}
               onPress={confirm} disabled={busy} />
           ) : null}
         </ScrollView>

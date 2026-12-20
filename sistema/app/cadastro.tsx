@@ -8,6 +8,7 @@ import { notify } from '../src/notify';
 import { c, f, label } from '../src/theme';
 import { Button, Choice, DetailHeader, Field, s } from '../src/ui';
 import { buildOrderMessage, openWhatsApp } from '../src/whatsapp';
+import PixPay from '../src/PixPay';
 
 // Pública: o professor novo cria o cadastro e fecha o primeiro plano. A conta só é liberada
 // depois que a Lyrics confirmar o pagamento.
@@ -31,6 +32,7 @@ export default function Cadastro() {
   const [couponError, setCouponError] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sentCents, setSentCents] = useState(0);
   const [sent, setSent] = useState<string | null>(null); // texto do pedido, depois de criar a conta
 
   const count = picks.length;
@@ -66,7 +68,8 @@ export default function Cadastro() {
       });
       setSent(text);
       setPassword('');
-      try { await openWhatsApp(text); } catch (e: any) { notify('WhatsApp', e.message); }
+      setSentCents(res.charged_cents);
+      if (res.charged_cents <= 0) { try { await openWhatsApp(text); } catch (e: any) { notify('WhatsApp', e.message); } }
     } catch (e: any) { setError(e.message); }
     setBusy(false);
   };
@@ -78,12 +81,12 @@ export default function Cadastro() {
 
       {sent ? (
         <View style={{ marginHorizontal: 24, backgroundColor: c.card2, borderRadius: 14, padding: 20 }}>
-          <Text style={{ fontFamily: f.title, fontSize: 17, color: c.text }}>Cadastro enviado.</Text>
-          <Text style={[s.body, { marginTop: 8 }]}>
-            Envie o pedido pelo WhatsApp. Com o pagamento confirmado, seu acesso é liberado e as 4 semanas começam a contar.
-          </Text>
+          <Text style={{ fontFamily: f.title, fontSize: 17, color: c.text, marginBottom: 14 }}>{sentCents > 0 ? 'Pague por Pix.' : 'Cadastro enviado.'}</Text>
+          {sentCents > 0 ? (
+            <PixPay cents={sentCents} onPaid={() => openWhatsApp(sent).catch((e) => notify('WhatsApp', e.message))} />
+          ) : <Text style={s.body}>Nada a pagar. Seu acesso é liberado em seguida.</Text>}
+          <Text style={[s.muted, { marginTop: 10 }]}>Acesso liberado após o pagamento.</Text>
           <View style={{ marginHorizontal: -24, marginTop: 8 }}>
-            <Button text="Enviar pedido pelo WhatsApp" onPress={() => openWhatsApp(sent).catch((e) => notify('WhatsApp', e.message))} />
             <Button text="Ir para o login" kind="line" onPress={() => router.replace('/login')} />
           </View>
         </View>
@@ -157,7 +160,7 @@ export default function Cadastro() {
               Acesso liberado após o pagamento.
             </Text>
           </View>
-          <Button text={busy ? 'Enviando…' : 'Confirmar e enviar pelo WhatsApp'} onPress={submit} disabled={busy} />
+          <Button text={busy ? 'Enviando…' : 'Confirmar e pagar por Pix'} onPress={submit} disabled={busy} />
         </>
       )}
     </ScrollView>

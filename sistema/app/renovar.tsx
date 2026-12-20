@@ -7,6 +7,7 @@ import { PlanSlot, Quote, WEEKDAYS, brl, getMyPlan, getRenewalQuote, renewPlan }
 import { addDaysISO, fmtBR, todayISO } from '../src/config';
 import { notify } from '../src/notify';
 import { buildOrderMessage, openWhatsApp } from '../src/whatsapp';
+import PixPay from '../src/PixPay';
 import { c, f, label } from '../src/theme';
 import { Button, Chip, DetailHeader, Field, Group, LinkText, ListRow, Section, s } from '../src/ui';
 
@@ -90,7 +91,7 @@ export default function Renovar() {
       });
       setMessage(text);
       setDone(quote);
-      try { await openWhatsApp(text); } catch (e: any) { notify('WhatsApp', e.message); }
+      if (quote.total_cents === 0) { try { await openWhatsApp(text); } catch (e: any) { notify('WhatsApp', e.message); } }
     } catch (e: any) { setError(e.message); }
     setBusy(false);
   };
@@ -104,14 +105,13 @@ export default function Renovar() {
 
       {done ? (
         <View style={[s.group, { padding: 20 }]}>
-          <Text style={{ fontFamily: f.title, fontSize: 17, color: c.text }}>Pedido enviado.</Text>
-          <Text style={[s.body, { marginTop: 8 }]}>
-            {done.total_cents === 0
-              ? 'Nada a pagar: o cupom cobriu tudo. Envie o pedido para a Lyrics saber.'
-              : `Valor final: ${brl(done.total_cents)}. Envie pelo WhatsApp e a Lyrics responde com o código Pix.`}
-          </Text>
+          <Text style={{ fontFamily: f.title, fontSize: 17, color: c.text, marginBottom: 14 }}>{done.total_cents === 0 ? 'Pedido enviado.' : 'Pague por Pix.'}</Text>
+          {done.total_cents === 0 ? (
+            <Text style={s.body}>Nada a pagar: o cupom cobriu tudo.</Text>
+          ) : (
+            <PixPay cents={done.total_cents} onPaid={() => openWhatsApp(message).catch((e) => notify('WhatsApp', e.message))} />
+          )}
           <View style={{ marginHorizontal: -24, marginTop: 8 }}>
-            <Button text="Enviar pelo WhatsApp" kind="amber" onPress={() => openWhatsApp(message).catch((e) => notify('WhatsApp', e.message))} />
             <Button text="Voltar ao início" kind="line" onPress={() => router.replace('/')} />
           </View>
         </View>
@@ -174,8 +174,7 @@ export default function Renovar() {
                 </View>
               ) : null}
 
-              <Button text={busy ? 'Confirmando…' : 'Confirmar e enviar pelo WhatsApp'} kind="amber" onPress={confirm} disabled={busy} />
-              <Text style={[s.muted, { textAlign: 'center', marginTop: 8, fontSize: 14, paddingHorizontal: 24 }]}>O Pix é combinado pelo WhatsApp.</Text>
+              <Button text={busy ? 'Confirmando…' : 'Confirmar e pagar por Pix'} kind="amber" onPress={confirm} disabled={busy} />
             </>
           ) : null}
         </>

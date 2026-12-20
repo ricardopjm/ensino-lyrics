@@ -35,7 +35,7 @@ export function buildOrderMessage(o: Order): string {
     `Valor final: ${brl(o.totalCents)}`,
     '',
     o.totalCents > 0
-      ? 'Pode me enviar o código Pix para o pagamento?'
+      ? 'Paguei por Pix pelo app. Pode conferir e liberar?'
       : 'O cupom cobriu o valor total, então não há nada a pagar.',
   ];
   return lines.join('\n');
