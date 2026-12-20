@@ -139,19 +139,15 @@ export default function Renovar() {
                   );
                 })}
               </Group>
-              <Text style={[s.muted, { paddingHorizontal: 28, marginTop: 8, fontSize: 13 }]}>
-                Cada horário tem o seu vencimento. A renovação soma mais 4 semanas a partir do fim dele.
-              </Text>
             </Section>
           ) : null}
-          {planSlots && sel.size === 0 && !error ? <Text style={[s.muted, { paddingHorizontal: 24 }]}>Selecione ao menos um horário para ver o valor.</Text> : null}
+          {planSlots && sel.size === 0 && !error ? <Text style={[s.muted, { paddingHorizontal: 24 }]}>Escolha os horários.</Text> : null}
 
           {quote ? (
             <>
               <Section title="Resumo">
                 <View style={[s.group, { padding: 18 }]}>
                   <Row left={`${quote.count} ${quote.count === 1 ? 'horário' : 'horários'}`} right={brl(quote.subtotal_cents)} />
-                  {quote.active_count ? <Text style={[s.muted, { fontSize: 13 }]}>Valor pelo seu total de {quote.active_count} {quote.active_count === 1 ? 'horário ativo' : 'horários ativos'}: quanto mais horários, mais barato cada um.</Text> : null}
                   {quote.coupon_code ? (
                     <>
                       <Row left={`Cupom ${quote.coupon_code}`} right={`− ${brl(quote.discount_cents)}`} tone={c.ok} />

@@ -142,9 +142,6 @@ export default function Cadastro() {
             <Field name="Nome completo" value={name} onChangeText={setName} autoCapitalize="words" />
             <Field name="E-mail" value={email} onChangeText={setEmail} keyboardType="email-address" />
             <Field name="WhatsApp (com DDD)" value={phone} onChangeText={setPhone} keyboardType="phone-pad" placeholder="(12) 90000-0000" />
-            <Text style={[s.muted, { fontSize: 15, marginTop: -8, marginBottom: 16 }]}>
-              Usamos o seu WhatsApp para avisar quando um aluno pedir aula com você.
-            </Text>
             <Text style={[label, { marginBottom: 8 }]}>Instrumentos que você ensina</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
               {INSTRUMENTS.map((i) => (
@@ -157,7 +154,7 @@ export default function Cadastro() {
             <Field name="Crie uma senha (mín. 8 caracteres)" value={password} onChangeText={setPassword} secureTextEntry />
             {error ? <Text style={[s.body, { color: c.bad, marginBottom: 8 }]}>{error}</Text> : null}
             <Text style={[s.muted, { fontSize: 15 }]}>
-              O acesso é liberado após a confirmação do pagamento.
+              Acesso liberado após o pagamento.
             </Text>
           </View>
           <Button text={busy ? 'Enviando…' : 'Confirmar e enviar pelo WhatsApp'} onPress={submit} disabled={busy} />

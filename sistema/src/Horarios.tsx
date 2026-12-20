@@ -273,8 +273,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
                 </ScrollView>
                 {avTeacherObj ? (
                   <Text style={[s.muted, { marginBottom: 12, fontSize: 14 }]}>
-                    Cobrança automática: {brl(avUnit)} por hora (25% de {brl(pricePerSlot(Math.max(slotCount[avTeacherObj.id] ?? 0, 1)))}, o valor do horário de {avTeacherObj.name.split(' ')[0]} com {Math.max(slotCount[avTeacherObj.id] ?? 0, 1)} {Math.max(slotCount[avTeacherObj.id] ?? 0, 1) === 1 ? 'horário' : 'horários'} fixos).
-                    {avPicked.size > 0 ? ` Total: ${brl(avUnit * avPicked.size)}.` : ''} Digite um valor abaixo só se quiser outro.
+                    {brl(avUnit)} por hora{avPicked.size > 0 ? ` · total ${brl(avUnit * avPicked.size)}` : ''}
                   </Text>
                 ) : null}
                 <Field name={avTeacherObj ? 'Quem vai usar a sala (opcional)' : 'Quem vai usar a sala'} value={avWho} onChangeText={setAvWho} autoCapitalize="words"
@@ -360,8 +359,8 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
           {avulso ? (
             <Text style={[s.body, { paddingHorizontal: 24, marginBottom: 4 }]}>
               {avPicked.size > 0
-                ? `${avPicked.size} ${avPicked.size === 1 ? 'horário' : 'horários'} em ${fmtBR(avDate)} · reserva avulsa, sem plano`
-                : 'Toque nos horários livres para reservar só esse dia.'}
+                ? `${avPicked.size} ${avPicked.size === 1 ? 'horário' : 'horários'} em ${fmtBR(avDate)} · avulsa`
+                : 'Toque nos horários livres.'}
             </Text>
           ) : isAdmin && !target ? (
             <Text style={[s.muted, { paddingHorizontal: 24 }]}>Escolha para quem é a reserva.</Text>
@@ -374,11 +373,6 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
               <Text style={s.body}>
                 {total} {total === 1 ? 'horário' : 'horários'} por semana{mine.size ? ` (${mine.size} ${isAdmin ? 'já reservados' : 'já seus'} + ${picked.size} novos)` : ''} · {PLAN_WEEKS} semanas
               </Text>
-              {mine.size > 0 ? (
-                <Text style={[s.muted, { fontSize: 15 }]}>
-                  Você paga só os {picked.size === 1 ? 'novo horário' : `${picked.size} novos horários`}. Cada horário tem a sua própria contagem de {PLAN_WEEKS} semanas.
-                </Text>
-              ) : null}
               <Text style={{ fontFamily: f.title, fontSize: 18, color: c.text, lineHeight: 28 }}>
                 {picked.size === 1 ? 'NOVO HORÁRIO' : `${picked.size} NOVOS HORÁRIOS`} · <Text style={{ color: c.amber }}>{brl(newCost)} / {PLAN_WEEKS} SEM.</Text>
               </Text>
@@ -389,7 +383,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
               ) : null}
             </View>
           ) : (
-            <Text style={[s.muted, { paddingHorizontal: 24 }]}>Toque nos horários livres para simular o valor.</Text>
+            <Text style={[s.muted, { paddingHorizontal: 24 }]}>Toque nos horários livres.</Text>
           )}
 
           {!avulso && isAdmin && (teacher || internal) && picked.size > 0 ? (
