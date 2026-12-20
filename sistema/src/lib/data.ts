@@ -1,4 +1,4 @@
-import { MAX_SLOT_STUDENTS, CASH_GOAL_CENTS, PLAN_DAYS, addDaysISO, canMoveLesson, endOf, extraLessonCents, extraLessonDates, avulsoMoveLimit, hoursFor, isClosed, moveLimitDate, planEnd, recessEnd, shortNotice, pricePerSlot, todayISO } from '../config';
+import { MAX_SLOT_STUDENTS, CASH_GOAL_CENTS, PLAN_DAYS, addDaysISO, canMoveLesson, endOf, extraLessonCents, extraLessonDates, avulsoMoveLimit, hoursFor, isClosed, moveLimitDate, planEnd, recessEnd, shortNotice, pricePerSlot, newSlotsCents, renewalCents, promoDiscountCents, totalCents, todayISO } from '../config';
 import { DEMO, supabase } from './supabase';
 
 export type Role = 'admin' | 'teacher';
@@ -298,15 +298,15 @@ export async function bookSlots(user: User, picks: Pick[], opts: BookOptions = {
     }
     return { count: total, per_slot_cents: 0, total_cents: 0, charged_cents: own, internal: true };
   }
-  const per = pricePerSlot(total);            // faixa de hoje, contando todos os horários ativos
-  const due = picks.length * per;             // paga só os horários novos; os antigos já têm o pacote deles
+  const per = pricePerSlot(total);
+  const due = newSlotsCents(total, picks.length); // paga só os horários novos (nas posições seguintes); os antigos já têm o pacote deles
   const gross = opts.amountCents != null ? opts.amountCents : due;
   let discount = 0, usedCode: string | null = null;
   if (opts.coupon?.trim()) {
     const cp = demoFindCoupon(opts.coupon!.trim());
     if (!cp) throw new Error('Cupom inválido.');
     if (gross <= 0) throw new Error('Não há valor a cobrar para aplicar o cupom.');
-    discount = demoDiscount(cp, gross, total);
+    discount = demoDiscount(cp, gross, total, picks.length, 'new');
     usedCode = cp.code; cp.uses += 1;
     if (cp.kind === 'price') demoPromo[who.name] = { code: cp.code, cap: cp.value, cycles: cp.cycles ?? 1, used: 1 };
   }
@@ -373,7 +373,7 @@ export async function getDashboard(user: User): Promise<Dash> {
       students: new Set(mine.flatMap((s) => demoStudentsOf(s).map((x) => x.id))).size,
       slots: mine.map((s) => ({ id: s.id, weekday: s.weekday, start: s.start, student: s.student })),
       renewed: false, next_cycle: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 7),
-      next_cents: mine.length * pricePerSlot(mine.length),
+      next_cents: totalCents(mine.length),
     };
   }
   const { data, error } = await supabase.rpc(user.role === 'admin' ? 'admin_dashboard' : 'my_dashboard');
@@ -408,11 +408,11 @@ const demoPromo: Record<string, { code: string; cap: number; cycles: number; use
   'Marina Costa': { code: '10PRIMEIROS', cap: 12000, cycles: 3, used: 1 },
 };
 
-// Desconto do cupom sobre `base` para um pedido de `count` horários.
-function demoDiscount(cp: Coupon, base: number, count: number): number {
+// Desconto do cupom sobre `base`. Cupom de preço: só nos 3 primeiros horários. `total` = horários do professor depois do pedido,
+// `count` = horários do pedido, `mode` = horários novos ou renovação.
+function demoDiscount(cp: Coupon, base: number, total: number, count: number = total, mode: 'new' | 'renew' = 'new'): number {
   if (cp.kind === 'price') {
-    const per = pricePerSlot(count);
-    const d = count * (per - Math.min(per, cp.value));
+    const d = promoDiscountCents(total, count, mode, cp.value);
     if (d <= 0) throw new Error('Este cupom não dá desconto para essa quantidade de horários.');
     return Math.min(d, base);
   }
@@ -449,19 +449,19 @@ export async function getRenewalQuote(user: User, code?: string, slotIds?: strin
   const mine = demo.slots.filter((s) => s.teacherId === user.id);
   const chosen = slotIds ? mine.filter((s) => slotIds.includes(s.id)) : mine;
   if (chosen.length === 0) throw new Error('Escolha ao menos um horário para renovar.');
-  const per = pricePerSlot(mine.length);          // a faixa conta TODOS os horários ativos
-  const n = chosen.length, sub = n * per;
+  const per = pricePerSlot(mine.length);
+  const n = chosen.length, sub = renewalCents(mine.length, n);
   let disc = 0, used: string | null = null;
   if (code?.trim()) {
     const cp = demoFindCoupon(code.trim());
     if (!cp) throw new Error('Cupom inválido.');
-    disc = demoDiscount(cp, sub, n);
+    disc = demoDiscount(cp, sub, mine.length, n, 'renew');
     used = cp.code;
   } else {
     // Sem código: se o professor tem um cupom de preço ainda valendo, ele é aplicado sozinho na renovação.
     const pr = demoPromo[user.name];
     if (pr && pr.used < pr.cycles) {
-      const d = n * (per - Math.min(per, pr.cap));
+      const d = promoDiscountCents(mine.length, n, 'renew', pr.cap);
       if (d > 0) { disc = d; used = pr.code; }
     }
   }
@@ -535,14 +535,14 @@ export async function getBookingQuote(user: User, newCount: number, code: string
     return data as BookingQuote;
   }
   const total = demo.slots.filter((s) => s.teacherId === user.id).length + newCount;
-  const per = pricePerSlot(total), due = newCount * per;   // só os horários novos pagam; a faixa conta todos os ativos
+  const per = pricePerSlot(total), due = newSlotsCents(total, newCount);   // só os horários novos pagam, nas posições seguintes
   const gross = due;
   let disc = 0, used: string | null = null;
   if (code.trim()) {
     const cp = demoFindCoupon(code.trim());
     if (!cp) throw new Error('Cupom inválido.');
     if (gross <= 0) throw new Error('Não há valor a cobrar para aplicar o cupom.');
-    disc = demoDiscount(cp, gross, total);
+    disc = demoDiscount(cp, gross, total, newCount, 'new');
     used = cp.code;
   }
   return { count: total, per_slot_cents: per, monthly_cents: due, gross_cents: gross, discount_cents: disc, pay_cents: gross - disc, coupon_code: used };
@@ -823,10 +823,10 @@ async function callSignup(body: object): Promise<any> {
 // Preço com cupom para quem ainda não tem conta (sem criar nada).
 export async function signupQuote(picks: Pick2[], coupon: string): Promise<SignupQuote> {
   if (DEMO) {
-    const per = pricePerSlot(picks.length), gross = picks.length * per;
+    const per = pricePerSlot(picks.length), gross = totalCents(picks.length);
     const cp = demoFindCoupon(coupon.trim());
     if (!cp) throw new Error('Cupom inválido.');
-    const disc = demoDiscount(cp, gross, picks.length);
+    const disc = demoDiscount(cp, gross, picks.length, picks.length, 'new');
     return { count: picks.length, per_slot_cents: per, gross_cents: gross, discount_cents: disc, pay_cents: gross - disc, coupon_code: cp.code };
   }
   return callSignup({ action: 'quote', picks, coupon: coupon.trim() || null });
@@ -846,12 +846,12 @@ export async function signupTeacher(f: { name: string; email: string; phone: str
       const sid = 's' + Math.random().toString(36).slice(2); ids.push(sid);
       demo.slots.push({ id: sid, roomId: p.room_id, room: p.room_id, teacherId: tid, teacher: f.name, weekday: p.weekday, start: p.start, end: endOf(p.start), student: null });
     }
-    const per = pricePerSlot(f.picks.length), due = f.picks.length * per;
+    const per = pricePerSlot(f.picks.length), due = totalCents(f.picks.length);
     let disc = 0, used: string | null = null;
     if (f.coupon.trim()) {
       const cp = demoFindCoupon(f.coupon.trim());
       if (!cp) throw new Error('Cupom inválido.');
-      disc = demoDiscount(cp, due, f.picks.length);
+      disc = demoDiscount(cp, due, f.picks.length, f.picks.length, 'new');
       used = cp.code; cp.uses += 1;
       if (cp.kind === 'price') demoPromo[f.name] = { code: cp.code, cap: cp.value, cycles: cp.cycles ?? 1, used: 1 };
     }
@@ -1208,7 +1208,7 @@ export async function getCashSummary(): Promise<CashSummary> {
     goal_cents: CASH_GOAL_CENTS, cash_cents: cash, reached: cash >= CASH_GOAL_CENTS,
     teachers_cents: teachers, students_to_cash_cents: toCash, plan_deposits_cents: deposits, expenses_cents: exp,
     admin_balance_cents: sumKind(demoLedger, 'aluno_meu') - deposits - sumKind(demoLedger, 'retirada'),
-    my_slots: mySlots, my_plan_cents: mySlots * pricePerSlot(mySlots),
+    my_slots: mySlots, my_plan_cents: totalCents(mySlots),
     plan_due: cash >= CASH_GOAL_CENTS && mySlots > 0 && !paidThisCycle,
     entries: [...demoLedger].reverse(),
   };

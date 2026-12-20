@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { pricePerSlot } from '../src/config';
+import { totalCents } from '../src/config';
 import { INSTRUMENTS, Pick2, SignupQuote, WEEKDAYS, brl, signupQuote, signupTeacher } from '../src/lib/data';
 import { notify } from '../src/notify';
 import { c, f, label } from '../src/theme';
@@ -34,8 +34,7 @@ export default function Cadastro() {
   const [sent, setSent] = useState<string | null>(null); // texto do pedido, depois de criar a conta
 
   const count = picks.length;
-  const per = pricePerSlot(count);
-  const gross = count * per;
+  const gross = totalCents(count);
   const discount = quote?.discount_cents ?? 0;
   const total = gross - discount;
   const slotText = picks.map((p) => `${WEEKDAYS[p.weekday]} ${p.start}`);
@@ -103,7 +102,7 @@ export default function Cadastro() {
             <Text style={s.body}>{count} {count === 1 ? 'horário' : 'horários'} por semana · plano de 4 semanas</Text>
             <Text style={[s.muted, { marginBottom: 8 }]}>{slotText.join(' · ')}</Text>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={s.body}>{count} × {brl(per)}</Text>
+              <Text style={s.body}>{count} {count === 1 ? 'horário' : 'horários'}</Text>
               <Text style={s.body}>{brl(gross)}</Text>
             </View>
             {quote ? (

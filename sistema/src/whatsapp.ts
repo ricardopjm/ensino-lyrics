@@ -29,7 +29,7 @@ export function buildOrderMessage(o: Order): string {
     `Pacote de 4 semanas por horário: ${o.count} ${o.count === 1 ? 'horário' : 'horários'} (4 aulas em cada)`,
     'A contagem de cada horário começa quando o pagamento dele for confirmado.',
     ...(o.slots.length ? [`${o.kind === 'renovacao' ? 'Horários' : 'Novos horários'}: ${o.slots.join(', ')}`] : []),
-    `Valor por horário: ${brl(o.perSlotCents)}`,
+    `Valor médio por horário: ${brl(o.perSlotCents)}`,
     `Valor do pedido: ${brl(o.subtotalCents)}`,
     ...(o.couponCode ? [`Cupom ${o.couponCode}: − ${brl(o.discountCents)}`] : []),
     `Valor final: ${brl(o.totalCents)}`,

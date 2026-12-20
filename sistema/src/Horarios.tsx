@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { OPEN_WEEKDAYS, PLAN_WEEKS, TIERS, addDaysISO, fmtBR, hoursFor, isClosed, pricePerSlot, todayISO } from './config';
+import { OPEN_WEEKDAYS, PLAN_WEEKS, PRICE_ROWS, addDaysISO, fmtBR, hoursFor, isClosed, newSlotsCents, pricePerSlot, todayISO } from './config';
 import { useAuth } from './lib/auth';
 import { useLive } from './live';
 import {
@@ -107,7 +107,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
   }, [av]);
 
   const total = mine.size + picked.size; // quantidade de horários semanais dele
-  const per = pricePerSlot(total);
+  const newCost = newSlotsCents(total, picked.size);   // só os horários novos, nas posições seguintes
 
   const toggle = (k: string) => {
     if (isAdmin && !target) { setError('Escolha para quem é a reserva antes de selecionar os horários.'); return; }
@@ -212,13 +212,13 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
             style={[{ marginHorizontal: 24, marginBottom: 18, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, paddingVertical: 14, paddingHorizontal: 18 }, lCurve(16, 30)]}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <Text style={[s.body, { fontSize: 15, flex: 1 }]}>
-                {PLAN_WEEKS} semanas por horário · a partir de <Text style={{ color: c.amber, fontFamily: f.bold }}>{brl(TIERS[TIERS.length - 1].cents)}</Text>
+                {PLAN_WEEKS} semanas por horário · de <Text style={{ color: c.amber, fontFamily: f.bold }}>{brl(PRICE_ROWS[0].cents)}</Text> a <Text style={{ color: c.amber, fontFamily: f.bold }}>{brl(PRICE_ROWS[PRICE_ROWS.length - 1].cents)}</Text>, quanto mais horários, mais barato
               </Text>
               <Text style={{ fontFamily: f.bold, fontSize: 14, color: c.amber }}>{showPrices ? 'Fechar' : 'Ver valores'}</Text>
             </View>
             {showPrices ? (
               <View style={{ marginTop: 10 }}>
-                {TIERS.map((t) => (
+                {PRICE_ROWS.map((t) => (
                   <View key={t.text} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 }}>
                     <Text style={s.muted}>{t.text}</Text>
                     <Text style={[s.body, { color: c.amber, fontFamily: f.bold, fontSize: 15 }]}>{brl(t.cents)}</Text>
@@ -348,7 +348,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
             <Text style={[s.body, { paddingHorizontal: 24, marginBottom: 6, color: c.ok }]}>
               {done.internal
                 ? (done.charged_cents > 0 ? `Horários reservados para você. Cobrança registrada: ${brl(done.charged_cents)}.` : 'Horários reservados para você, sem cobrança.')
-                : `Horários fechados${teacher ? ` para ${teacher.name}` : ''}. ${isAdmin ? 'Total' : 'Agora você tem'} ${done.count} por semana. Horários novos: ${brl(done.per_slot_cents)} cada, ${brl(done.total_cents)} por ${PLAN_WEEKS} semanas.${done.charged_cents > 0 ? ` Cobrança gerada: ${brl(done.charged_cents)}${done.coupon_code ? ` (cupom ${done.coupon_code}, − ${brl(done.discount_cents ?? 0)})` : ''}.` : ' Nenhuma cobrança gerada.'} ${isAdmin ? `As ${PLAN_WEEKS} semanas destes horários já estão valendo.` : `As ${PLAN_WEEKS} semanas destes horários começam a contar quando a Lyrics confirmar o pagamento.`}`}
+                : `Horários fechados${teacher ? ` para ${teacher.name}` : ''}. ${isAdmin ? 'Total' : 'Agora você tem'} ${done.count} por semana. Horários novos: ${brl(done.total_cents)} por ${PLAN_WEEKS} semanas.${done.charged_cents > 0 ? ` Cobrança gerada: ${brl(done.charged_cents)}${done.coupon_code ? ` (cupom ${done.coupon_code}, − ${brl(done.discount_cents ?? 0)})` : ''}.` : ' Nenhuma cobrança gerada.'} ${isAdmin ? `As ${PLAN_WEEKS} semanas destes horários já estão valendo.` : `As ${PLAN_WEEKS} semanas destes horários começam a contar quando a Lyrics confirmar o pagamento.`}`}
             </Text>
           ) : null}
           {done && orderText ? (
@@ -380,7 +380,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
                 </Text>
               ) : null}
               <Text style={{ fontFamily: f.title, fontSize: 18, color: c.text, lineHeight: 28 }}>
-                {brl(per)} CADA · <Text style={{ color: c.amber }}>{brl(picked.size * per)} / {PLAN_WEEKS} SEM.</Text>
+                {picked.size === 1 ? 'NOVO HORÁRIO' : `${picked.size} NOVOS HORÁRIOS`} · <Text style={{ color: c.amber }}>{brl(newCost)} / {PLAN_WEEKS} SEM.</Text>
               </Text>
               {couponQuote ? (
                 <Text style={[s.body, { color: c.ok, marginTop: 2 }]}>

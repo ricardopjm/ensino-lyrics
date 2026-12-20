@@ -150,8 +150,8 @@ export default function Renovar() {
             <>
               <Section title="Resumo">
                 <View style={[s.group, { padding: 18 }]}>
-                  <Row left={`${quote.count} ${quote.count === 1 ? 'horário' : 'horários'} × ${brl(quote.per_slot_cents)}`} right={brl(quote.subtotal_cents)} />
-                  {quote.active_count ? <Text style={[s.muted, { fontSize: 13 }]}>Faixa de preço: {quote.active_count} {quote.active_count === 1 ? 'horário ativo' : 'horários ativos'}.</Text> : null}
+                  <Row left={`${quote.count} ${quote.count === 1 ? 'horário' : 'horários'}`} right={brl(quote.subtotal_cents)} />
+                  {quote.active_count ? <Text style={[s.muted, { fontSize: 13 }]}>Valor pelo seu total de {quote.active_count} {quote.active_count === 1 ? 'horário ativo' : 'horários ativos'}: quanto mais horários, mais barato cada um.</Text> : null}
                   {quote.coupon_code ? (
                     <>
                       <Row left={`Cupom ${quote.coupon_code}`} right={`− ${brl(quote.discount_cents)}`} tone={c.ok} />

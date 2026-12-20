@@ -62,17 +62,49 @@ export function planStart(paidUntil: string, weekday: number) {
   }
 }
 
-// Valor do plano de 4 semanas por horário semanal, conforme a quantidade de horários fechados.
-export const TIERS = [
-  { upTo: 3, cents: 15000, text: 'Até 3 horários' },
-  { upTo: 6, cents: 12000, text: 'De 4 a 6 horários' },
-  { upTo: Infinity, cents: 10000, text: 'Acima de 6 horários' },
-];
+// Preço PROGRESSIVO (combinado em 2026-12-20): cada horário do professor tem o seu preço, pela ordem em que é contado.
+// Quanto mais horários, mais barato cada novo, e o total do professor nunca diminui. Mesma regra de supabase/preco-progressivo.sql.
+export const SLOT_PRICES = [15000, 14000, 13500, 12500, 11500, 10500]; // 1º ao 6º horário, em centavos
+export const FLOOR_PRICE_CENTS = 10000;                                 // 7º horário em diante
 
-export const pricePerSlot = (count: number) =>
-  count <= 0 ? 0 : TIERS.find((t) => count <= t.upTo)!.cents;
+export const slotPriceAt = (i: number) => (i <= 0 ? 0 : SLOT_PRICES[i - 1] ?? FLOOR_PRICE_CENTS);
 
-export const totalCents = (count: number) => count * pricePerSlot(count);
+// Tabela mostrada ao professor: do 1º ao 7º horário (o 7º vale para todos os seguintes).
+export const PRICE_ROWS = [1, 2, 3, 4, 5, 6, 7].map((i) => ({
+  text: i === 7 ? '7º horário em diante' : `${i}º horário`,
+  cents: slotPriceAt(i),
+}));
+
+// Valor mensal (4 semanas) de um professor com `count` horários.
+export const totalCents = (count: number) => {
+  let t = 0;
+  for (let i = 1; i <= count; i++) t += slotPriceAt(i);
+  return t;
+};
+
+// Preço MÉDIO por horário (a conta do pedido usa totalCents, nunca média × quantidade).
+export const pricePerSlot = (count: number) => (count <= 0 ? 0 : Math.round(totalCents(count) / count));
+
+// Quanto custam `added` horários NOVOS quando o professor passa a ter `total` no total.
+export const newSlotsCents = (total: number, added: number) => totalCents(total) - totalCents(total - Math.max(added, 0));
+
+// Renovar `k` dos `n` horários: parte proporcional do total, arredondada para R$ 1 (todos = total exato).
+export const renewalCents = (n: number, k: number) =>
+  n <= 0 || k <= 0 ? 0 : Math.round((totalCents(n) * k) / n / 100) * 100;
+
+// Desconto do cupom de preço (teto `cap` por horário): vale só para o 1º, 2º e 3º horários.
+export const promoDiscountCents = (n: number, a: number, mode: 'new' | 'renew', cap: number) => {
+  const cut = (i: number) => slotPriceAt(i) - Math.min(slotPriceAt(i), cap);
+  if (mode === 'renew') {
+    if (n <= 0) return 0;
+    let d = 0;
+    for (let i = 1; i <= Math.min(n, 3); i++) d += cut(i);
+    return Math.round((d * a) / n / 100) * 100;
+  }
+  let d = 0;
+  for (let i = Math.max(n - a + 1, 1); i <= Math.min(n, 3); i++) d += cut(i);
+  return d;
+};
 
 // Mover uma aula (só o administrador). O prazo de 24 horas é a regra combinada com os PROFESSORES:
 // para o administrador não bloqueia, só avisa que está fora do prazo. Aula que já começou/passou não se move.

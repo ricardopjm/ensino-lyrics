@@ -22,7 +22,7 @@ Documento técnico do Lyrics Hub. Cobre o contexto, a arquitetura, o modelo de d
 A Lyrics é um coworking mensal de uma sala de música: o professor aluga **horários fixos semanais** e dá as aulas dele no espaço. O sistema nasceu de necessidades reais do negócio, não de um exercício:
 
 - cada professor fecha alunos em momentos diferentes, então cada horário precisa de **vencimento próprio**;
-- o preço por horário cai conforme o professor tem mais horários ativos (**faixas de preço**);
+- o preço por horário cai conforme o professor tem mais horários ativos (**preço progressivo**);
 - o pagamento é por **Pix combinado no WhatsApp** e confirmado à mão (sem gateway), então o sistema precisa de uma **fila de pedidos aguardando confirmação**;
 - o dono também dá aula (administrador e professor ao mesmo tempo) e tem um **caixa** com meta;
 - novos alunos chegam pela internet e precisam ser **encaminhados ao professor certo**, sem expor o contato do professor.
@@ -115,17 +115,17 @@ Cada horário vale **28 dias (4 aulas)**, contados do dia em que o pagamento daq
 - `profiles.plan_until` é mantido por um gatilho (`sync_plan_until`) como o **maior vencimento** entre os horários ativos, para telas e relatórios de visão geral.
 - `expire_plans` (agendada às 03:10) libera **somente** os horários vencidos e mantém conta, alunos e histórico.
 
-### 4.2 Preço por faixa
+### 4.2 Preço progressivo
 
-Tabela em `price_per_slot(n)`: até 3 horários = R$ 150, de 4 a 6 = R$ 120, 7 ou mais = R$ 100 (por horário, por pacote de 4 semanas).
+Cada horário do professor tem o seu preço pela ordem (`slot_price_at(i)`): 1º R$ 150, 2º R$ 140, 3º R$ 135, 4º R$ 125, 5º R$ 115, 6º R$ 105, 7º em diante R$ 100 (por pacote de 4 semanas). O total do professor é `plan_total_cents(n)` (R$ 150, 290, 425, 550, 665, 770, 870, +100 por horário extra) e `price_per_slot(n)` é só a média. Mesma regra em `src/config.ts`. Arquivo: `supabase/preco-progressivo.sql` (substitui a tabela por faixa de `schema.sql`).
 
-- **Contratação:** o professor paga só os horários novos, na faixa de **hoje**, contando todos os horários ativos (`book_slots`, `booking_quote_me`).
+- **Contratação:** o professor paga só os horários novos, nas posições seguintes (`slots_cost_cents`) (`book_slots`, `booking_quote_me`).
 - **Renovação:** o professor escolhe quais horários renovar (`renewal_quote_slots`, `renew_slots`); o valor de cada um é a faixa do dia da renovação. Os horários antigos mantêm o valor já pago até renovarem.
 - O mesmo cálculo existe no cliente (`src/config.ts`) **apenas para exibir** a simulação. A gravação sempre usa o valor do servidor.
 
 ### 4.3 Cupons
 
-Três tipos: porcentagem, valor fixo e **preço promocional** (teto de preço por horário, válido por vários planos, aplicado sozinho nas renovações). Validade, limite de usos e "uma vez por professor" são verificados em `apply_coupon`. Recusar um pedido devolve o cupom.
+Três tipos: porcentagem, valor fixo e **preço promocional** (teto de preço por horário, válido só para os 3 primeiros horários e por vários planos, aplicado sozinho nas renovações). Validade, limite de usos e "uma vez por professor" são verificados em `apply_coupon`. Recusar um pedido devolve o cupom.
 
 ### 4.4 Reservas
 

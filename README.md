@@ -1,6 +1,6 @@
 # Lyrics Hub
 
-**Sistema completo de gestão para um coworking de uma sala de música**: agenda por horário, pacotes de 4 semanas com preço por faixa, cupons, financeiro e caixa, captação de alunos por uma vitrine pública de professores, e dois sites de apresentação (página de links para o Instagram e landing page).
+**Sistema completo de gestão para um coworking de uma sala de música**: agenda por horário, pacotes de 4 semanas com preço progressivo, cupons, financeiro e caixa, captação de alunos por uma vitrine pública de professores, e dois sites de apresentação (página de links para o Instagram e landing page).
 
 > **English summary.** Full-stack management platform for a music-room coworking space, built for a real business. Cross-platform app (Expo / React Native, web PWA + native) on Supabase (Postgres with Row Level Security, PL/pgSQL business logic, Edge Functions, pg_cron). Features per-slot 4-week packages with tiered pricing, coupons, manual Pix confirmation workflow, cash ledger, public teacher directory with lead capture, and a PDF monthly report. Two static marketing pages included. Documentation is in Portuguese.
 
@@ -22,7 +22,7 @@ Relatório completo das funcionalidades: [`docs/relatorio-de-funcionalidades.pdf
 
 - **Regra de negócio no banco, não só na tela.** Preço, desconto, vencimento e permissões são decididos por funções PL/pgSQL (`SECURITY DEFINER`). O app apenas mostra o resultado. Um cliente adulterado não consegue enviar um preço próprio.
 - **Segurança por *Row Level Security* em todas as tabelas.** Quem não está logado não lê nenhuma tabela. A parte pública é exposta por duas funções que devolvem só o necessário (lista de professores sem telefone e e-mail; grade livre/ocupada sem nomes).
-- **Cobrança por pacote de 4 semanas por horário.** Cada horário tem a sua própria contagem, a partir da confirmação do pagamento. A faixa de preço depende de quantos horários ativos o professor tem no dia da contratação. Na renovação, o professor escolhe quais horários renovar, e cada um soma 28 dias ao seu vencimento. Detalhes em [`docs/ARQUITETURA.md`](sistema/docs/ARQUITETURA.md).
+- **Cobrança por pacote de 4 semanas por horário.** Cada horário tem a sua própria contagem, a partir da confirmação do pagamento. O preço é progressivo: cada horário tem o seu valor pela ordem (R$ 150, 140, 135, 125, 115, 105 e R$ 100 do 7º em diante), então quanto mais horários, mais barato cada novo. Na renovação, o professor escolhe quais horários renovar, e cada um soma 28 dias ao seu vencimento. Detalhes em [`docs/ARQUITETURA.md`](sistema/docs/ARQUITETURA.md).
 - **Captação de alunos com privacidade.** O aluno pede aula na lista pública. O pedido vira um *lead* do professor, com proteção contra repetição e excesso de pedidos. Ao fechar, o lead vira aluno cadastrado e pode ser colocado direto em um horário da agenda.
 - **Cadastro público seguro.** Uma Edge Function (Deno) cria a conta **inativa**, reserva os horários e desfaz tudo se algo falhar. Cadastros não pagos expiram sozinhos em 3 dias.
 - **Rotinas automáticas no próprio banco** (`pg_cron` + `pg_net`): vencimento de horários, cancelamento de cadastros esquecidos e lembrete de aula por notificação push.
