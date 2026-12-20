@@ -319,10 +319,11 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
                     const isPicked = picked.has(k);
                     return (
                       <Pressable key={h} disabled={isTaken} onPress={() => toggle(k)}
-                        style={[slot.base, isTaken && slot.taken, isPicked && slot.picked]}>
-                        <Text style={[slot.text, isTaken && slot.takenText, isPicked && { color: c.amber }]}>
+                        style={[slot.base, isTaken && slot.taken, isMine && { borderColor: c.neonSoft, backgroundColor: 'rgba(180,76,255,0.10)' }, isPicked && slot.picked]}>
+                        <Text style={[slot.text, isTaken && slot.takenText, isMine && { color: c.lilac }, isPicked && { color: c.amber }]}>
                           {h}
                         </Text>
+                        {isMine ? <Text style={[slot.takenText, { fontSize: 11, color: c.lilac }]}>{isAdmin ? 'Dele' : 'Seu'}</Text> : null}
                         {takenOnly.has(k) ? <Text style={[slot.takenText, { fontSize: 11 }]}>{takenOnly.get(k)}</Text> : null}
                       </Pressable>
                     );
@@ -335,6 +336,7 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
               <Legend color="transparent" border={c.line} text="Livre" />
               <Legend color={c.amber} border={c.amber} text="Selecionado" />
               <Legend color="#C62828" border="#C62828" text="Ocupado" />
+              {mine.size > 0 ? <Legend color="rgba(180,76,255,0.3)" border={c.neonSoft} text={isAdmin ? 'Do professor' : 'Seus horários'} /> : null}
             </View>
           </>
         )}
@@ -374,9 +376,6 @@ export default function Horarios({ hideHeader }: { hideHeader?: boolean } = {}) 
             </Text>
           ) : picked.size > 0 ? (
             <View style={{ paddingHorizontal: 24, marginBottom: 4 }}>
-              <Text style={s.body}>
-                {total} {total === 1 ? 'horário' : 'horários'} por semana{mine.size ? ` (${mine.size} ${isAdmin ? 'já reservados' : 'já seus'} + ${picked.size} novos)` : ''} · {PLAN_WEEKS} semanas
-              </Text>
               <Text style={{ fontFamily: f.title, fontSize: 18, color: c.text, lineHeight: 28 }}>
                 {picked.size === 1 ? 'NOVO HORÁRIO' : `${picked.size} NOVOS HORÁRIOS`} · <Text style={{ color: c.amber }}>{brl(newCost)} / {PLAN_WEEKS} SEM.</Text>
               </Text>
