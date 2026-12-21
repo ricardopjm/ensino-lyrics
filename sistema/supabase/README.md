@@ -26,7 +26,8 @@ Rode os arquivos no **SQL Editor** (New query → Run), **nesta ordem**. Cada ar
 | 20 | `mudar-horario-fixo.sql` | **Mudar o horário fixo** (dia e/ou hora) pelo administrador ou pelo professor, mantendo as aulas pagas que faltam. Rodar depois do 19 e **antes** de publicar o app que usa a coluna `slots.since` |
 | 21 | `grade-ocupada.sql` | A grade de reserva mostra como **ocupado** também a aula remarcada e o avulso, e o banco recusa contratar por cima. Rodar depois do 20 |
 | 22 | `recesso-fim-de-ano.sql` | **Recesso de fim de ano** (24/12 até a primeira segunda de janeiro): empurra as aulas para depois, ajusta os pacotes já pagos e bloqueia marcações no período. Rodar depois do 21 |
-| 23 | `preco-progressivo.sql` | **Preço progressivo por horário** (1º R$ 150, 2º R$ 140, 3º R$ 135, 4º R$ 125, 5º R$ 115, 6º R$ 105, 7º em diante R$ 100); cupom 10PRIMEIROS vale só nos 3 primeiros horários. Rodar por último; roda numa transação só |
+| 23 | `preco-progressivo.sql` | **Preço progressivo por horário** (mecanismo: cada horário tem o seu preço pela ordem; cupom 10PRIMEIROS vale só nos 3 primeiros horários). Roda numa transação só |
+| 24 | `preco-170.sql` | **Valores atuais** (desde 21/12/2026): 1º R$ 170, 2º R$ 160, 3º R$ 150, 4º R$ 140, 5º R$ 130, 6º R$ 125, 7º em diante R$ 120. Rodar por último |
 
 Auxiliares: `admins.sql` (marca os administradores; troque os e-mails de exemplo), `liberar-acesso.sql` (se aparecer `permission denied`), `uma-sala.sql` (estúdio de uma sala só), `so-lembrete.sql` e `pedidos.sql` (versões anteriores, mantidas por histórico).
 

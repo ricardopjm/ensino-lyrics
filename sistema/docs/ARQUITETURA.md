@@ -117,7 +117,7 @@ Cada horário vale **28 dias (4 aulas)**, contados do dia em que o pagamento daq
 
 ### 4.2 Preço progressivo
 
-Cada horário do professor tem o seu preço pela ordem (`slot_price_at(i)`): 1º R$ 150, 2º R$ 140, 3º R$ 135, 4º R$ 125, 5º R$ 115, 6º R$ 105, 7º em diante R$ 100 (por pacote de 4 semanas). O total do professor é `plan_total_cents(n)` (R$ 150, 290, 425, 550, 665, 770, 870, +100 por horário extra) e `price_per_slot(n)` é só a média. Mesma regra em `src/config.ts`. Arquivo: `supabase/preco-progressivo.sql` (substitui a tabela por faixa de `schema.sql`).
+Cada horário do professor tem o seu preço pela ordem (`slot_price_at(i)`): 1º R$ 170, 2º R$ 160, 3º R$ 150, 4º R$ 140, 5º R$ 130, 6º R$ 125, 7º em diante R$ 120 (por pacote de 4 semanas). O total do professor é `plan_total_cents(n)` (R$ 170, 330, 480, 620, 750, 875, 995, +120 por horário extra) e `price_per_slot(n)` é só a média. Mesma regra em `src/config.ts`. Arquivos: `supabase/preco-progressivo.sql` (mecanismo) e `supabase/preco-170.sql` (valores atuais, desde 2026-12-21) (substitui a tabela por faixa de `schema.sql`).
 
 - **Contratação:** o professor paga só os horários novos, nas posições seguintes (`slots_cost_cents`) (`book_slots`, `booking_quote_me`).
 - **Renovação:** o professor escolhe quais horários renovar (`renewal_quote_slots`, `renew_slots`); o valor de cada um é a faixa do dia da renovação. Os horários antigos mantêm o valor já pago até renovarem.

@@ -62,10 +62,10 @@ export function planStart(paidUntil: string, weekday: number) {
   }
 }
 
-// Preço PROGRESSIVO (combinado em 2026-12-20): cada horário do professor tem o seu preço, pela ordem em que é contado.
+// Preço PROGRESSIVO (valores fixos desde 2026-12-21: R$ 170 no 1º horário até R$ 120 do 7º em diante): cada horário do professor tem o seu preço, pela ordem em que é contado.
 // Quanto mais horários, mais barato cada novo, e o total do professor nunca diminui. Mesma regra de supabase/preco-progressivo.sql.
-export const SLOT_PRICES = [15000, 14000, 13500, 12500, 11500, 10500]; // 1º ao 6º horário, em centavos
-export const FLOOR_PRICE_CENTS = 10000;                                 // 7º horário em diante
+export const SLOT_PRICES = [17000, 16000, 15000, 14000, 13000, 12500]; // 1º ao 6º horário, em centavos
+export const FLOOR_PRICE_CENTS = 12000;                                 // 7º horário em diante
 
 export const slotPriceAt = (i: number) => (i <= 0 ? 0 : SLOT_PRICES[i - 1] ?? FLOOR_PRICE_CENTS);
 
