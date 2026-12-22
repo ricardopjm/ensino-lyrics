@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lyrics Hub · Relatório de funcionalidades</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:18mm 16mm 18mm 16mm}
+:root{--roxo:#672A82;--roxo2:#A24BFF;--ambar:#CE9650;--texto:#14091F;--apoio:#5A4D66;--linha:#E4DBEE;--fundo:#F7F3FB}
+*{box-sizing:border-box}
+body{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--texto);font-size:10.5pt;line-height:1.5;margin:0}
+h1,h2,h3{font-family:'Unbounded',sans-serif;font-weight:600;margin:0}
+.capa{height:255mm;display:flex;flex-direction:column;justify-content:center;padding:0 6mm;page-break-after:always;
+  background:radial-gradient(circle at 90% 5%,rgba(162,75,255,.28),transparent 45%),#fff}
+.capa .logo{width:54px;margin-bottom:26mm}
+.capa small{letter-spacing:.2em;text-transform:uppercase;color:var(--ambar);font-weight:600;font-size:9.5pt}
+.capa h1{font-size:30pt;line-height:1.15;margin:6mm 0 5mm}
+.capa h1 span{color:var(--roxo)}
+.capa p{color:var(--apoio);font-size:12pt;max-width:130mm}
+.capa .meta{margin-top:28mm;color:var(--apoio);font-size:9.5pt;border-top:1px solid var(--linha);padding-top:4mm}
+h2{font-size:15pt;color:var(--roxo);margin:9mm 0 3mm;padding-bottom:2mm;border-bottom:2px solid var(--roxo);page-break-after:avoid}
+h3{font-size:10.5pt;margin:5.5mm 0 1.5mm;color:var(--texto);page-break-after:avoid}
+p{margin:0 0 2.5mm}
+ul{margin:0 0 3mm;padding-left:5mm} li{margin-bottom:1.2mm}
+.sub{color:var(--apoio)}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.8pt;page-break-inside:avoid}
+th{background:var(--roxo);color:#fff;text-align:left;padding:2mm 3mm;font-weight:600}
+td{padding:2mm 3mm;border-bottom:1px solid var(--linha);vertical-align:top}
+tr:nth-child(even) td{background:var(--fundo)}
+.box{background:var(--fundo);border-left:3px solid var(--roxo2);padding:3mm 4mm;margin:3mm 0 4mm;border-radius:0 6px 6px 0;page-break-inside:avoid}
+.tag{display:inline-block;font-size:8pt;padding:.4mm 2mm;border-radius:10px;background:#EFE4F8;color:var(--roxo);font-weight:600;margin-right:1mm}
+.pend{color:#9A5A00}
+.quebra{page-break-before:always}
+.toc li{margin-bottom:1mm}
+.pe{position:fixed;bottom:-12mm;left:0;right:0;font-size:8pt;color:#9A8FA6;text-align:center}
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <svg class="logo" viewBox="0 0 645 727"><path fill="#672A82" d="M18 0H195A18 18 0 0 1 213 18V498A16 16 0 0 0 229 514H416A16 16 0 0 1 432 530V711A16 16 0 0 1 416 727H272C130 727 0 560 0 463V18A18 18 0 0 1 18 0Z"/><rect x="432" y="295" width="213" height="219" rx="16" fill="#672A82"/></svg>
+  <small>Lyrics · Hub de ensino musical</small>
+  <h1>Relatório de <span>funcionalidades</span></h1>
+  <p>Tudo o que o sistema Lyrics Hub faz hoje: para o aluno, para o professor e para o administrador. Inclui as regras de cobrança e como tudo está publicado.</p>
+  <div class="meta">Versão de 30 de novembro de 2026 · Sala Lyrics, Avenida Cassiopeia, 118 · São José dos Campos</div>
+</section>
+
+<h2 style="margin-top:0">Índice</h2>
+<ol class="toc">
+  <li>Visão geral</li>
+  <li>Páginas públicas (site de links e landing)</li>
+  <li>Área pública do sistema (sem login)</li>
+  <li>Professor</li>
+  <li>Administrador</li>
+  <li>Regras de cobrança e de horários</li>
+  <li>Notificações, segurança e dados</li>
+  <li>Como está publicado</li>
+  <li>Pendências e pontos de atenção</li>
+</ol>
+
+<h2>1. Visão geral</h2>
+<p>A Lyrics é um <b>coworking mensal para professores de música</b>: o professor reserva horários fixos em uma sala completa (TV, ar-condicionado, instrumentos e amplificadores) e atende seus alunos em ambiente preparado. O sistema controla a agenda da sala, os alunos de cada professor, a cobrança e a captação de novos alunos.</p>
+<table>
+  <tr><th style="width:28%">Quem usa</th><th>Para quê</th></tr>
+  <tr><td><b>Visitante / aluno</b></td><td>Conhece a Lyrics, escolhe um professor por instrumento e pede aula. Não precisa de login.</td></tr>
+  <tr><td><b>Professor</b></td><td>Contrata e renova horários, cuida dos alunos, registra aulas e recebe pedidos de aula.</td></tr>
+  <tr><td><b>Administrador</b></td><td>Controla a sala, os professores, o financeiro, o caixa e os cupons. Também pode dar aula e aparecer na lista de professores.</td></tr>
+</table>
+<p class="sub">O sistema funciona no navegador do celular e do computador e pode ser instalado na tela inicial como aplicativo (PWA). Toda a interface é em português do Brasil.</p>
+
+<h2>2. Páginas públicas (site de links e landing)</h2>
+<h3>Página de bio (link do Instagram)</h3>
+<p>Primeira tela do site, curta, pensada para o Instagram. Os botões ficam no topo:</p>
+<ul>
+  <li><b>Agendar uma aula</b>: abre a lista de professores do sistema.</li>
+  <li><b>Sou professor e quero conhecer</b>: abre a landing page.</li>
+  <li><b>Área dos professores</b>: abre o login do sistema.</li>
+  <li><b>WhatsApp</b> (mensagem pronta) e <b>Como chegar</b> (Google Maps).</li>
+</ul>
+<p>Abaixo dos botões: foto da sala, quatro diferenciais (sala completa, horário fixo, ambiente isolado, grade online), faixa das vagas de lançamento e o botão neon <b>Saiba mais sobre a Lyrics</b>, que leva à landing.</p>
+<h3>Landing page</h3>
+<p>Página de apresentação para professores: proposta de valor, estrutura da sala (6 pilares com fotos), condição de lançamento (10 primeiras vagas, cupom 10PRIMEIROS) e chamadas para o WhatsApp. Tem barra fixa de contato e link de volta à página de bio.</p>
+
+<h2>3. Área pública do sistema (sem login)</h2>
+<table>
+  <tr><th style="width:26%">Tela</th><th>O que faz</th></tr>
+  <tr><td><b>Lista de professores</b><br><span class="sub">/aulas</span></td><td>Mostra os professores (e o administrador, quando aparece) com instrumentos e apresentação. Filtro por instrumento. O aluno toca em "Quero aula com esse professor".</td></tr>
+  <tr><td><b>Pedido de aula</b></td><td>O aluno informa nome, WhatsApp com DDD, instrumento e um recado. O pedido vai só para aquele professor. O WhatsApp do professor nunca aparece na página. Há proteção contra repetição e excesso de pedidos.</td></tr>
+  <tr><td><b>Grade de horários</b><br><span class="sub">/disponibilidade</span></td><td>Tabela de preços e grade da semana com horários livres e ocupados (sem nomes). Simula o valor antes de contratar.</td></tr>
+  <tr><td><b>Cadastro de professor novo</b><br><span class="sub">/cadastro</span></td><td>Professor escolhe horários, informa nome, e-mail, WhatsApp, senha, instrumentos e se quer aparecer na lista, e aplica cupom. A conta nasce inativa e os horários ficam reservados até o administrador confirmar o pagamento (cadastros não pagos expiram em 3 dias).</td></tr>
+  <tr><td><b>Login</b></td><td>E-mail e senha. Quem ainda não tem conta é levado à grade de horários.</td></tr>
+</table>
+
+<h2 class="quebra">4. Professor</h2>
+<p>Menu: <b>Início · Alunos · Interessados · Conta</b>.</p>
+<h3>Início</h3>
+<ul>
+  <li><b>Seus horários e vencimentos</b>: cada horário aparece com dia, hora, aluno e "vence em dd/mm · N dias", com aviso quando falta uma semana ou menos.</li>
+  <li><b>Renovar horários</b>: o professor marca quais horários renovar (cada um soma 4 semanas a partir do próprio vencimento), aplica cupom e envia o pedido pelo WhatsApp.</li>
+  <li><b>Contratar mais um horário</b>: abre a grade; paga só o horário novo, na faixa de preço do dia.</li>
+  <li><b>Aulas dos pacotes</b>: anel de progresso com aulas dadas, faltas, aulas que faltam e aulas sem registro.</li>
+  <li><b>Alunos e horários</b> em números, <b>Sua semana</b> (grade colorida por aluno) e avisos de pedidos aguardando confirmação e de cupom promocional.</li>
+</ul>
+<h3>Alunos</h3>
+<ul>
+  <li><b>Lista de alunos</b>: nome, dia e horário da aula (ou "Sem horário · toque para colocar na agenda") e aulas dadas/faltas. Botão <b>Cadastrar aluno</b>.</li>
+  <li><b>Ficha do aluno</b>: dados, observação e <b>histórico</b> (aulas, faltas e anotações). A seção <b>Horário do aluno</b> mostra em que horários ele está, permite <b>tirar do horário</b> e <b>colocar em um horário livre</b>. Também é possível arquivar o aluno (o histórico fica guardado).</li>
+  <li><b>Aulas da semana</b>: relatório semanal com cada aula prevista e o que foi registrado (aula dada, falta ou sem registro), com navegação entre semanas.</li>
+  <li><b>Tela do horário</b>: escolher o aluno do horário, registrar <b>aula dada</b> ou <b>falta</b> (hoje ou ontem), salvar notas e ver o histórico.</li>
+</ul>
+<h3>Interessados</h3>
+<p>Pedidos de aula feitos na lista pública. Para cada pedido: nome, WhatsApp, instrumento, recado e data.</p>
+<ul>
+  <li><b>Chamar o aluno no WhatsApp</b> (mensagem pronta; marca como contatado).</li>
+  <li><b>Aluno fechou aulas</b>: cadastra o aluno na aba Alunos e, se o professor quiser, já o coloca em um horário livre.</li>
+  <li><b>Descartar</b> e <b>Reabrir</b>. Pedidos encerrados ficam numa seção própria.</li>
+</ul>
+<h3>Conta</h3>
+<ul>
+  <li><b>Sua vitrine para alunos</b>: escolher até 8 instrumentos (14 opções), apresentação curta e se aparece na lista pública.</li>
+  <li>Endereço, horário de funcionamento e Instagram da Lyrics; botão <b>Sair</b>.</li>
+</ul>
+
+<h2 class="quebra">5. Administrador</h2>
+<p>Menu: <b>Início · Horários · Alunos · Interessados · Professores · Financeiro · Conta</b>.</p>
+<h3>Início (resumo da sala)</h3>
+<ul>
+  <li><b>Relatório mensal</b> (destaque no dia de fechar o mês), <b>caixa da sala</b> com meta, <b>pedidos aguardando confirmação</b> e <b>ocupação da sala</b> (anel e horários ocupados), com números de professores e alunos.</li>
+</ul>
+<h3>Horários</h3>
+<ul>
+  <li><b>Agenda</b>: todos os horários da sala por dia, com professor e aluno, mais os horários avulsos próximos (com opção de cancelar).</li>
+  <li><b>Reservar</b>: três tipos. <b>Plano de 4 semanas para um professor</b> (com valor manual e descrição opcionais), <b>reserva para si</b> (sem custo, salvo valor informado) e <b>horário avulso de 1 dia</b> (ensaio, evento) com valor manual.</li>
+</ul>
+<h3>Alunos e Interessados</h3>
+<p>Alunos: o administrador que também dá aula tem a própria lista e as mesmas funções do professor (ficha, colocar no horário, histórico). Interessados: vê <b>todos</b> os pedidos de aula; nos pedidos de outros professores há o botão <b>Avisar o professor</b> (abre o WhatsApp dele com o recado pronto).</p>
+<h3>Professores</h3>
+<ul>
+  <li>Lista com contato e "plano até dd/mm" de cada um.</li>
+  <li><b>Cadastrar novo professor</b>: nome, e-mail, WhatsApp (obrigatório, com DDD) e senha provisória.</li>
+  <li><b>Excluir professor</b>: libera os horários, tira o acesso e arquiva os alunos dele; o histórico financeiro é mantido.</li>
+</ul>
+<h3>Financeiro</h3>
+<ul>
+  <li><b>Recebido</b> e <b>a receber</b>; lista de cobranças com status (a receber, pago, atrasado).</li>
+  <li><b>Pedidos aguardando confirmação</b>: mostra professor, horários, valor e tipo (novo professor, novo plano, renovação). <b>Confirmar pagamento</b> começa a contagem das 4 semanas dos horários do pedido; <b>Recusar pedido</b> libera os horários e devolve o cupom.</li>
+  <li><b>Registrar recebimento</b> de cobranças avulsas.</li>
+  <li><b>Caixa e despesas da sala</b>: meta de R$ 1.700 por mês. Enquanto o caixa não bate a meta, o dinheiro dos alunos do administrador entra 100% no caixa. Lança pagamento de aluno, depósito do plano do administrador, retiradas e despesas; mostra o saldo e o histórico.</li>
+  <li><b>Cupons de desconto</b>: três tipos (porcentagem, valor em R$ e preço promocional por horário, válido por vários planos), com validade e limite de usos; ativar e desativar.</li>
+  <li><b>Relatório mensal em PDF</b>: ocupação da sala, aulas dadas, faltas, recebimentos, avulsos e cupons do mês escolhido, gerado na hora.</li>
+</ul>
+<h3>Conta</h3>
+<p>O administrador também tem a <b>vitrine para alunos</b> (instrumentos, apresentação, aparecer na lista) e pode ser contratado como professor pelos alunos.</p>
+
+<h2 class="quebra">6. Regras de cobrança e de horários</h2>
+<table>
+  <tr><th style="width:30%">Item</th><th>Regra</th></tr>
+  <tr><td>Funcionamento</td><td>Segunda a sexta, 9h às 22h; sábado, 9h às 18h; domingo fechado. Blocos de 1 hora. Uma sala.</td></tr>
+  <tr><td>Pacote por horário</td><td>Cada horário vale <b>4 semanas (4 aulas)</b>, contadas do dia em que ele foi contratado e pago. Um horário novo no meio do mês tem a sua própria contagem e não entra no pacote dos antigos.</td></tr>
+  <tr><td>Preço (por horário, 4 semanas)</td><td>Até 3 horários ativos: <b>R$ 150</b> · de 4 a 6: <b>R$ 120</b> · 7 ou mais: <b>R$ 100</b>. A faixa conta todos os horários ativos do professor no dia da contratação ou renovação.</td></tr>
+  <tr><td>Horários antigos</td><td>Mantêm o valor que já pagaram até a renovação de cada um; na renovação passam a valer a faixa do dia.</td></tr>
+  <tr><td>Renovação</td><td>O professor escolhe quais horários renovar. Cada um soma +28 dias a partir do próprio vencimento.</td></tr>
+  <tr><td>Vencimento</td><td>Quando um horário vence sem renovação, <b>só ele</b> é liberado. A conta, os alunos e o histórico continuam.</td></tr>
+  <tr><td>Pagamento</td><td>Pix combinado por WhatsApp. O administrador confirma manualmente no Financeiro; a contagem começa na confirmação.</td></tr>
+  <tr><td>Cupom</td><td>Opcional na contratação e na renovação; uma vez por professor. O preço promocional (por exemplo 10PRIMEIROS, R$ 120 por horário) entra sozinho nas renovações enquanto valer.</td></tr>
+  <tr><td>Horário avulso</td><td>Reserva de um dia só, feita pelo administrador, sem plano.</td></tr>
+</table>
+<div class="box"><b>Condição de lançamento atual:</b> cupom 10PRIMEIROS, R$ 120 por horário para os 10 primeiros professores, nos 3 primeiros planos.</div>
+
+<h2>7. Notificações, segurança e dados</h2>
+<ul>
+  <li><b>Lembrete de aula</b> e avisos ao administrador (novos pedidos, renovações) por notificação, no aplicativo instalado em celular. Na versão web não há notificação push.</li>
+  <li><b>Segurança no banco</b>: cada professor só enxerga o que é dele. Quem não está logado não lê nenhuma tabela; só a lista pública de professores (sem telefone e e-mail) e a grade livre/ocupada.</li>
+  <li><b>Preço e desconto calculados no servidor</b>: o app mostra o valor, mas quem decide é o banco.</li>
+  <li><b>Rotinas automáticas</b>: vencimento de horários, cancelamento de cadastros não pagos e lembretes.</li>
+  <li><b>Proteção contra spam</b> nos pedidos de aula: o mesmo WhatsApp só pede o mesmo professor 1 vez por hora e até 5 vezes por dia.</li>
+</ul>
+
+<h2>8. Como está publicado</h2>
+<table>
+  <tr><th style="width:32%">Parte</th><th>Onde</th></tr>
+  <tr><td>Sistema (professores e administrador)</td><td>Cloudflare Pages, projeto <i>applyrics</i></td></tr>
+  <tr><td>Página de bio e landing</td><td>Cloudflare Pages, projeto <i>ensinolyrics</i></td></tr>
+  <tr><td>Banco, login e funções</td><td>Supabase (Postgres, Auth, Edge Functions)</td></tr>
+  <tr><td>Tecnologia</td><td>Expo / React Native para web e celular, TypeScript</td></tr>
+</table>
+
+<h2>9. Pendências e pontos de atenção</h2>
+<ul>
+  <li><span class="pend"><b>Link da bio do Instagram:</b></span> o Instagram pode bloquear endereços gratuitos de hospedagem. O caminho mais seguro é um domínio próprio ligado à página de bio.</li>
+  <li><span class="pend"><b>Cupom 10PRIMEIROS:</b></span> conta "3 planos" por cobrança; como agora cada contratação ou renovação gera uma cobrança, o professor pode gastar os 3 planos em poucas semanas. Vale definir se o cupom deve contar por horário ou por período.</li>
+  <li><b>Aula adicional da 5ª semana:</b> desligada, porque com pacotes por horário não existe mais mês de 5 semanas.</li>
+  <li><b>Notificação por WhatsApp automática</b> ao professor: hoje o aviso é feito pelo botão do administrador e pela aba Interessados. O envio automático exige a API oficial do WhatsApp Business (paga).</li>
+  <li><b>Pagamento:</b> sem gateway; Pix combinado por WhatsApp e confirmado à mão.</li>
+</ul>
+
+</body>
+</html>

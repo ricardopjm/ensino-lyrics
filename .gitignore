@@ -6,6 +6,10 @@
 !/LICENSE
 !/sistema/
 !/site/
+!/documentos/
+!/link-bio/
+!/landing-professores/
+!/arquivo-antigo/
 
 # sistema
 ._*
@@ -27,5 +31,3 @@ node_modules/
 .expo/
 *.zip
 
-# uso único no banco
-sistema/supabase/avulso-*.sql
